@@ -53,7 +53,10 @@ fn build(app: &AppHandle) -> tauri::Result<()> {
         .visible_on_all_workspaces(true)
         .skip_taskbar(true)
         .shadow(false)
-        .focused(false);
+        .focused(false)
+        // macOS: a press on it counts while another app is in front, instead of
+        // only bringing Tempura forward first.
+        .accept_first_mouse(true);
     // Linux: pinned by min = max size, and left "resizable". GTK sizes a
     // non-resizable window to the webview's natural size (200 x 250 on Wayland,
     // 200 x 200 on X11), whether set at build or after. The cost: the few pixels
@@ -68,6 +71,8 @@ fn build(app: &AppHandle) -> tauri::Result<()> {
     #[cfg(not(target_os = "macos"))]
     let builder = builder.transparent(true);
     let win = builder.build()?;
+    #[cfg(target_os = "macos")]
+    show_over_full_screen(&win);
     // Top right of the screen the main window is on.
     let monitor = app
         .get_webview_window("main")
@@ -101,4 +106,21 @@ pub fn set_enabled(app: &AppHandle, open: bool) {
     }
     apply(app);
     engine.update_tray(app);
+}
+
+/// macOS: let it join every Space, the full-screen ones of other apps included.
+#[cfg(target_os = "macos")]
+fn show_over_full_screen(win: &tauri::WebviewWindow) {
+    let w = win.clone();
+    let _ = win.run_on_main_thread(move || {
+        use objc2_app_kit::{NSWindow, NSWindowCollectionBehavior};
+        let Ok(ptr) = w.ns_window() else { return };
+        // SAFETY: Tauri's pointer to this window's NSWindow, used on the main thread.
+        let ns = unsafe { &*(ptr as *const NSWindow) };
+        ns.setCollectionBehavior(
+            ns.collectionBehavior()
+                | NSWindowCollectionBehavior::CanJoinAllSpaces
+                | NSWindowCollectionBehavior::FullScreenAuxiliary,
+        );
+    });
 }
