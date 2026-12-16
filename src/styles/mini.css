@@ -4,8 +4,12 @@
   background: transparent;
 }
 
+/* Not the main window's frame (on Linux the body draws its rounded border). */
 :root[data-mini] body {
   background: transparent;
+  border-radius: 0;
+  clip-path: none;
+  box-shadow: none;
   height: 100vh;
   overflow: hidden;
   user-select: none;

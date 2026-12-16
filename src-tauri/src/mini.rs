@@ -46,7 +46,6 @@ fn build(app: &AppHandle) -> tauri::Result<()> {
     let builder = WebviewWindowBuilder::new(app, LABEL, WebviewUrl::default())
         .title("Tempura")
         .inner_size(SIZE, SIZE)
-        .resizable(false)
         .maximizable(false)
         .minimizable(false)
         .decorations(false)
@@ -55,6 +54,12 @@ fn build(app: &AppHandle) -> tauri::Result<()> {
         .skip_taskbar(true)
         .shadow(false)
         .focused(false);
+    // Linux: pinned by min = max size. GTK sizes a non-resizable window to the
+    // webview's natural size (about 200 x 250), not to the size asked for.
+    #[cfg(target_os = "linux")]
+    let builder = builder.min_inner_size(SIZE, SIZE).max_inner_size(SIZE, SIZE);
+    #[cfg(not(target_os = "linux"))]
+    let builder = builder.resizable(false);
     // A round window where the platform allows a see-through one. macOS needs the
     // private API for that, so there the mini timer is a square.
     #[cfg(not(target_os = "macos"))]
