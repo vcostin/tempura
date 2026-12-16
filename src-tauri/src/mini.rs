@@ -68,9 +68,8 @@ fn build(app: &AppHandle) -> tauri::Result<()> {
     let builder = builder.min_inner_size(SIZE, SIZE).max_inner_size(SIZE, SIZE);
     #[cfg(not(target_os = "linux"))]
     let builder = builder.resizable(false);
-    // A round window where the platform allows a see-through one. macOS needs the
-    // private API for that, so there the mini timer is a square.
-    #[cfg(not(target_os = "macos"))]
+    // See-through, so only the round disc shows. On macOS this needs Tauri's
+    // `macos-private-api` (fine outside the Mac App Store; we ship on GitHub).
     let builder = builder.transparent(true);
     let win = builder.build()?;
     // Top right of the screen the main window is on.

@@ -1,5 +1,4 @@
-/* The mini timer window (MiniTimer). On Linux and Windows the window is see-through
-   and the disc is the whole of it; macOS can't, so there the square window is the card. */
+/* The mini timer window (MiniTimer). The window is see-through and the disc is the whole of it. */
 :root[data-mini] {
   background: transparent;
 }
@@ -30,12 +29,6 @@
   place-items: center;
   cursor: grab;
   overflow: hidden;
-}
-
-:root[data-chrome="mac"] .mini {
-  inset: 0;
-  border-radius: 0;
-  box-shadow: none;
 }
 
 .mini > svg {

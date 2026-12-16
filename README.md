@@ -41,7 +41,7 @@ If Ctrl+C leaves Vite on port 1420, `deno task free-dev-port` stops that leftove
 - **Techniques**: Classic (25/5), Sprint (15/3), Deep (50/10), 52/17, Ultradian (90/20), Flowtime, Hybrid, plus your own; the technique sheet shows each one's rhythm side by side. Hybrid can optionally keep flowing past its bell instead of pausing (Settings)
 - **Session**: countdown owned by the native side (correct while hidden / across sleep)
 - **Tray**: close the window to hide; quit from the tray or Settings
-- **Mini timer** (opt-in): a small always-on-top ring with the time left; switch it on from the tray, the window menu or Settings. Drag it anywhere; double-click opens Tempura. Square on macOS; Wayland desktops don't keep it on top
+- **Mini timer** (opt-in): a small always-on-top ring with the time left; switch it on from the tray, the window menu or Settings. Drag it anywhere; double-click opens Tempura. On macOS it doesn't show over full-screen apps; Wayland desktops don't keep it on top
 - **Notifications**: phase complete; optional sound and halfway tick
 - **Stats**: any day, week, month, year or all time, compared with the period before; when you focus (weekday × hour), which rhythm suits you, what the time went to; CSV/JSON export. Today's focus, hour by hour, sits under the timer
 - **Themes**, 15 languages (including right-to-left), and optional updates from GitHub Releases (Help & About)

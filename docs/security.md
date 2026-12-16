@@ -276,7 +276,9 @@ These are easy to misread as stronger guarantees than they are.
   the mini window no plugin access beyond event listening and dragging
   itself; it calls four app commands (timer state, settings, open/close
   the mini timer, show the main window). It loads the same bundle, so it
-  is no new trust boundary.
+  is no new trust boundary. `macOSPrivateApi` is on only so the mini
+  window can be see-through on macOS; it touches no data or permissions,
+  but it rules out the Mac App Store (we ship on GitHub).
 - **CSP** is `script-src 'self'` plus `freezePrototype`.
   `style-src` includes `'unsafe-inline'` for React. `connect-src` is
   IPC only; GitHub is reached from Rust (updater), not from page JS.
