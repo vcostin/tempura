@@ -273,8 +273,10 @@ These are easy to misread as stronger guarantees than they are.
   the opt-in `mini` timer window, unless you add command ACLs. That is
   Tauri’s default, not a hole in the JSON file.
   [`capabilities/mini.json`](../src-tauri/capabilities/mini.json) grants
-  the mini window only event listening and dragging itself. It loads the
-  same bundle, so it is no new trust boundary.
+  the mini window no plugin access beyond event listening and dragging
+  itself; it calls four app commands (timer state, settings, open/close
+  the mini timer, show the main window). It loads the same bundle, so it
+  is no new trust boundary.
 - **CSP** is `script-src 'self'` plus `freezePrototype`.
   `style-src` includes `'unsafe-inline'` for React. `connect-src` is
   IPC only; GitHub is reached from Rust (updater), not from page JS.

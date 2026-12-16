@@ -167,7 +167,7 @@ pub fn update_settings(
     #[cfg(desktop)]
     {
         crate::hotkeys::apply(&app, &settings.global_hotkeys);
-        crate::mini::apply(&app, settings.mini_timer);
+        crate::mini::apply(&app);
     }
     let _ = app.emit("settings-updated", &settings);
     Ok(settings)

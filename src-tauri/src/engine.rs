@@ -327,7 +327,7 @@ impl EngineHandle {
             }
             // Restart current phase
             match eng.snapshot.phase {
-                Phase::Focus => Self::enter_focus(&mut eng),
+                Phase::Focus => Self::restart_focus(&mut eng),
                 Phase::ShortBreak => {
                     let secs = eng.technique.as_ref().map(|t| t.short_break_secs).unwrap_or(300);
                     Self::enter_timed_phase(&mut eng, Phase::ShortBreak, secs);
@@ -726,6 +726,16 @@ impl EngineHandle {
         eng.paused_remaining = None;
         eng.snapshot.paused = false;
         Some(Self::expire_phase(eng))
+    }
+
+    /// Restart the focus from its start. A Hybrid focus that flowed past its bell
+    /// starts over as its countdown, not as a count-up from zero.
+    fn restart_focus(eng: &mut Engine) {
+        if eng.snapshot.mode == TechniqueMode::Hybrid {
+            eng.snapshot.hybrid_switched = false;
+            eng.snapshot.is_flow = false;
+        }
+        Self::enter_focus(eng);
     }
 
     fn enter_focus(eng: &mut Engine) {
@@ -1248,6 +1258,18 @@ mod tests {
         assert_eq!(eng.snapshot.phase, Phase::ShortBreak);
         assert_eq!(eng.snapshot.duration_secs, 8 * 60);
         assert_eq!(eng.focus_secs_completed, 40 * 60);
+    }
+
+    #[test]
+    fn restarting_a_hybrid_focus_past_its_bell_starts_the_countdown_again() {
+        let mut eng = started(technique(TechniqueMode::Hybrid));
+        eng.settings.hybrid_keep_flowing = true;
+        EngineHandle::expire_phase(&mut eng);
+        assert!(eng.snapshot.hybrid_switched);
+        EngineHandle::restart_focus(&mut eng);
+        assert!(!eng.snapshot.hybrid_switched && !eng.snapshot.is_flow);
+        assert_eq!(eng.snapshot.remaining_secs, 25 * 60);
+        assert_eq!(eng.snapshot.duration_secs, 25 * 60);
     }
 
     #[test]

@@ -2,6 +2,7 @@
 //! of other windows. Opt-in (`AppSettings::mini_timer`), off by default.
 
 use crate::engine::EngineHandle;
+use parking_lot::Mutex;
 use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, WebviewUrl, WebviewWindowBuilder};
 
 pub const LABEL: &str = "mini";
@@ -11,12 +12,19 @@ const SIZE: f64 = 132.0;
 /// Gap to the screen's edge when it first opens, in logical pixels.
 const MARGIN: f64 = 24.0;
 
+/// Held while the window is opened or closed, so quick toggles run one at a time.
+static APPLYING: Mutex<()> = Mutex::new(());
+
 /// Open or close the mini timer to match the setting.
-pub fn apply(app: &AppHandle, open: bool) {
+pub fn apply(app: &AppHandle) {
     let app = app.clone();
     // Built off the IPC handler: building a webview inside a sync command can
     // deadlock on Windows.
     tauri::async_runtime::spawn(async move {
+        let _turn = APPLYING.lock();
+        // The setting as it is now, not when this was asked: after on-then-off in
+        // quick succession, every turn ends with the window closed.
+        let open = app.state::<EngineHandle>().mini_timer();
         match app.get_webview_window(LABEL) {
             Some(win) if !open => {
                 let _ = win.destroy();
@@ -83,6 +91,6 @@ pub fn set_enabled(app: &AppHandle, open: bool) {
         engine.load_settings(settings.clone());
         let _ = app.emit("settings-updated", &settings);
     }
-    apply(app, engine.mini_timer());
+    apply(app);
     engine.update_tray(app);
 }

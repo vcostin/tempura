@@ -144,7 +144,7 @@ pub fn run() {
                 tray::setup_tray(app.handle())?;
                 notify::init(app.handle());
                 hotkeys::apply(app.handle(), &settings.global_hotkeys);
-                mini::apply(app.handle(), settings.mini_timer);
+                mini::apply(app.handle());
             }
 
             let start_minimized = settings.start_minimized
@@ -167,7 +167,10 @@ pub fn run() {
         .on_window_event(|window, event| {
             match event {
                 #[cfg(desktop)]
-                WindowEvent::CloseRequested { api, .. } if window.label() == mini::LABEL => {
+                WindowEvent::CloseRequested { api, .. }
+                    if window.label() == mini::LABEL
+                        && !window.app_handle().state::<EngineHandle>().allow_quit() =>
+                {
                     // Closed by the system (Alt+F4, say): turn it off, as its button does.
                     api.prevent_close();
                     mini::set_enabled(window.app_handle(), false);
