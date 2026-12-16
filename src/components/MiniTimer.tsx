@@ -45,6 +45,17 @@ export function MiniTimer() {
   // press, the window manager takes the pointer (X11), and the second click of a
   // double-click never reaches the page.
   const press = useRef<{ x: number; y: number } | null>(null);
+  // A release anywhere ends the press: on the see-through corners, outside the
+  // disc, or after the window lost focus.
+  useEffect(() => {
+    const end = () => (press.current = null);
+    window.addEventListener("mouseup", end);
+    window.addEventListener("blur", end);
+    return () => {
+      window.removeEventListener("mouseup", end);
+      window.removeEventListener("blur", end);
+    };
+  }, []);
   function onMouseDown(e: MouseEvent) {
     if (e.button === 0) press.current = { x: e.screenX, y: e.screenY };
   }
@@ -71,7 +82,6 @@ export function MiniTimer() {
       title={t("mini.hint")}
       onMouseDown={onMouseDown}
       onMouseMove={onMouseMove}
-      onMouseUp={() => (press.current = null)}
       onDoubleClick={() => void api.showMainWindow()}
     >
       <ProgressRing snapshot={snap} />
@@ -84,7 +94,10 @@ export function MiniTimer() {
         className="mini-close"
         aria-label={t("mini.close")}
         title={t("mini.close")}
-        onMouseDown={(e) => e.stopPropagation()}
+        onMouseDown={(e) => {
+          e.stopPropagation();
+          press.current = null;
+        }}
         onDoubleClick={(e) => e.stopPropagation()}
         onClick={() => void api.setMiniTimer(false)}
       >
