@@ -49,6 +49,7 @@ export async function installTauriMock(
       notificationsEnabled: true,
       soundEnabled: true,
       halfwayTick: false,
+      hybridKeepFlowing: false,
       defaultTechniqueId: "classic",
       startMinimized: false,
       workingOn: "",

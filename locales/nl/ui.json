@@ -20,6 +20,7 @@
     "cycle": " · cyclus {{count}}",
     "flowing": " · in flow",
     "hybridBell": "Focusbel — pauze nemen of blijven stromen.",
+    "hybridBellFlowing": "Focusbel — je blijft stromen. Neem pauze wanneer je wilt.",
     "keepFlowing": "Blijf stromen",
     "takeBreak": "Pauze nemen",
     "workingOn": "Bezig met…",
@@ -105,6 +106,7 @@
     "openAbout": "Help & over…",
     "techniques": "Technieken",
     "manageTechniques": "Technieken beheren",
+    "hybridKeepFlowing": "Hybride: na de bel blijven stromen",
     "techniquesMeta": "Eigen: {{mine}} · Ingebouwd: {{builtIn}}",
     "hotkeys": "Globale sneltoetsen",
     "hotkeysHint": "Werken ook als Tempura op de achtergrond draait. Er is er geen actief tot je er een opneemt, en elke sneltoets heeft Ctrl, Alt of Super nodig.",
@@ -306,6 +308,7 @@
   "notifications": {
     "focusComplete": "Focus klaar",
     "hybridBody": "Pauze nemen, of voorbij de bel blijven stromen.",
+    "hybridFlowingBody": "Je blijft stromen. Neem pauze wanneer je wilt.",
     "breakComplete": "Pauze klaar",
     "longBreakComplete": "Lange pauze klaar",
     "appName": "Tempura",

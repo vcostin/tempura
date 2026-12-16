@@ -20,6 +20,7 @@
     "cycle": " · Zyklus {{count}}",
     "flowing": " · im Fluss",
     "hybridBell": "Fokus-Gong — Pause machen oder weiterfließen.",
+    "hybridBellFlowing": "Fokus-Gong — du fließt weiter. Mach Pause, wenn du so weit bist.",
     "keepFlowing": "Weiterfließen",
     "takeBreak": "Pause machen",
     "workingOn": "Arbeite an…",
@@ -105,6 +106,7 @@
     "openAbout": "Hilfe & Über…",
     "techniques": "Techniken",
     "manageTechniques": "Techniken verwalten",
+    "hybridKeepFlowing": "Hybrid: nach dem Gong weiterfließen",
     "techniquesMeta": "Eigene: {{mine}} · Integriert: {{builtIn}}",
     "hotkeys": "Globale Tastenkürzel",
     "hotkeysHint": "Funktionieren auch, wenn Tempura im Hintergrund ist. Keines ist aktiv, bis du eines aufnimmst, und jedes braucht Strg, Alt oder Super.",
@@ -306,6 +308,7 @@
   "notifications": {
     "focusComplete": "Fokus fertig",
     "hybridBody": "Pause machen oder am Gong vorbei weiterfließen.",
+    "hybridFlowingBody": "Du fließt weiter. Mach Pause, wenn du so weit bist.",
     "breakComplete": "Pause fertig",
     "longBreakComplete": "Lange Pause fertig",
     "appName": "Tempura",

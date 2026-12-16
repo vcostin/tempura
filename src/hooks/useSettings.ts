@@ -17,6 +17,7 @@ const defaultSettings: AppSettings = {
   notificationsEnabled: true,
   soundEnabled: true,
   halfwayTick: false,
+  hybridKeepFlowing: false,
   defaultTechniqueId: "classic",
   startMinimized: false,
   workingOn: "",

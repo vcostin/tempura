@@ -20,6 +20,7 @@
     "cycle": " · ciclul {{count}}",
     "flowing": " · în flux",
     "hybridBell": "Gongul de focus — ia o pauză sau continuă fluxul.",
+    "hybridBellFlowing": "Gongul de focus — continui fluxul. Ia o pauză când ești gata.",
     "keepFlowing": "Continuă fluxul",
     "takeBreak": "Ia o pauză",
     "workingOn": "Lucrez la…",
@@ -106,6 +107,7 @@
     "openAbout": "Ajutor și despre…",
     "techniques": "Tehnici",
     "manageTechniques": "Gestionează tehnicile",
+    "hybridKeepFlowing": "Hibrid: continuă fluxul după gong",
     "techniquesMeta": "Ale tale: {{mine}} · Integrate: {{builtIn}}",
     "hotkeys": "Scurtături globale",
     "hotkeysHint": "Funcționează și când Tempura e în fundal. Niciuna nu e activă până nu înregistrezi una, și fiecare are nevoie de Ctrl, Alt sau Super.",
@@ -307,6 +309,7 @@
   "notifications": {
     "focusComplete": "Focus terminat",
     "hybridBody": "Ia o pauză sau continuă fluxul după gong.",
+    "hybridFlowingBody": "Continui fluxul. Ia o pauză când ești gata.",
     "breakComplete": "Pauză terminată",
     "longBreakComplete": "Pauză lungă terminată",
     "appName": "Tempura",

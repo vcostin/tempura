@@ -20,6 +20,7 @@
     "cycle": " · מחזור {{count}}",
     "flowing": " · בזרימה",
     "hybridBell": "פעמון מיקוד — קחו הפסקה או המשיכו לזרום.",
+    "hybridBellFlowing": "פעמון מיקוד — ממשיכים לזרום. קחו הפסקה כשתהיו מוכנים.",
     "keepFlowing": "להמשיך לזרום",
     "takeBreak": "לקחת הפסקה",
     "workingOn": "עובדים על…",
@@ -106,6 +107,7 @@
     "openAbout": "עזרה ואודות…",
     "techniques": "טכניקות",
     "manageTechniques": "ניהול טכניקות",
+    "hybridKeepFlowing": "היברידי: להמשיך לזרום אחרי הפעמון",
     "techniquesMeta": "שלכם: {{mine}} · מובנות: {{builtIn}}",
     "hotkeys": "קיצורים גלובליים",
     "hotkeysHint": "הם פועלים גם כש־Tempura ברקע. אף אחד לא פעיל עד שמקליטים אחד, וכל קיצור צריך Ctrl, Alt או Super.",
@@ -307,6 +309,7 @@
   "notifications": {
     "focusComplete": "המיקוד הסתיים",
     "hybridBody": "קחו הפסקה, או המשיכו לזרום מעבר לפעמון.",
+    "hybridFlowingBody": "ממשיכים לזרום. קחו הפסקה כשתהיו מוכנים.",
     "breakComplete": "ההפסקה הסתיימה",
     "longBreakComplete": "ההפסקה הארוכה הסתיימה",
     "appName": "Tempura",

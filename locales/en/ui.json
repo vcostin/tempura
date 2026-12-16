@@ -31,6 +31,7 @@
     "cycle": " · cycle {{count}}",
     "flowing": " · flowing",
     "hybridBell": "Focus bell — take a break, or keep flowing.",
+    "hybridBellFlowing": "Focus bell — still flowing. Take a break when you’re ready.",
     "keepFlowing": "Keep flowing",
     "takeBreak": "Take a break",
     "workingOn": "Working on…",
@@ -116,6 +117,7 @@
     "openAbout": "Help & About…",
     "techniques": "Techniques",
     "manageTechniques": "Manage techniques",
+    "hybridKeepFlowing": "Hybrid: keep flowing past the bell",
     "techniquesMeta": "Yours: {{mine}} · Built-in: {{builtIn}}",
     "hotkeys": "Global shortcuts",
     "hotkeysHint": "These work even when Tempura is in the background. None are set until you record one, and each needs Ctrl, Alt or Super.",
@@ -317,6 +319,7 @@
   "notifications": {
     "focusComplete": "Focus complete",
     "hybridBody": "Take a break, or keep flowing past the bell.",
+    "hybridFlowingBody": "Still flowing. Take a break when you’re ready.",
     "breakComplete": "Break complete",
     "longBreakComplete": "Long break complete",
     "appName": "Tempura",

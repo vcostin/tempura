@@ -4,7 +4,7 @@ import { api } from "../lib/api";
 import { ensureNotificationPermission, isTauri } from "../lib/platform";
 import { dayKey } from "../lib/report";
 import { hourlyFocus } from "../lib/todayHours";
-import type { DayStats, PhaseEvent, Technique, TimerSnapshot } from "../lib/types";
+import type { DayStats, HybridBell, PhaseEvent, Technique, TimerSnapshot } from "../lib/types";
 
 const idleSnap: TimerSnapshot = {
   phase: "idle",
@@ -31,7 +31,8 @@ export function useSession() {
   const [stats, setStats] = useState<DayStats | null>(null);
   /** Focus seconds per local hour today, for the timer's 24-hour strip. */
   const [todayHours, setTodayHours] = useState<number[] | null>(null);
-  const [hybridBell, setHybridBell] = useState(false);
+  // The Hybrid bell rang: "waiting" at zero for a choice, or "flowing" on by itself.
+  const [hybridBell, setHybridBell] = useState<HybridBell>(null);
   const [ready, setReady] = useState(false);
 
   const refreshStats = useCallback(async () => {
@@ -97,10 +98,14 @@ export function useSession() {
       keep(
         await listen<PhaseEvent>("timer-phase", (e) => {
           setSnapshot(e.payload.snapshot);
-          setHybridBell(false);
+          setHybridBell(null);
         }),
       );
-      keep(await listen("hybrid-bell", () => setHybridBell(true)));
+      keep(
+        await listen<{ flowing: boolean }>("hybrid-bell", (e) =>
+          setHybridBell(e.payload?.flowing ? "flowing" : "waiting"),
+        ),
+      );
       keep(
         await listen("stats-updated", () => {
           void refreshStats();
@@ -131,7 +136,7 @@ export function useSession() {
   }, [refreshStats]);
 
   const start = useCallback(async () => {
-    setHybridBell(false);
+    setHybridBell(null);
     setSnapshot(await api.start(selectedId));
   }, [selectedId]);
 
@@ -140,12 +145,12 @@ export function useSession() {
   }, []);
 
   const resume = useCallback(async () => {
-    setHybridBell(false);
+    setHybridBell(null);
     setSnapshot(await api.resume());
   }, []);
 
   const skip = useCallback(async () => {
-    setHybridBell(false);
+    setHybridBell(null);
     setSnapshot(await api.skip());
   }, []);
 
@@ -154,13 +159,13 @@ export function useSession() {
   }, []);
 
   const stop = useCallback(async () => {
-    setHybridBell(false);
+    setHybridBell(null);
     setSnapshot(await api.stop());
     await refreshStats();
   }, [refreshStats]);
 
   const continueFlow = useCallback(async () => {
-    setHybridBell(false);
+    setHybridBell(null);
     setSnapshot(await api.continueFlow());
   }, []);
 

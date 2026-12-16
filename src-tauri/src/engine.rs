@@ -67,10 +67,17 @@ pub struct PhaseEvent {
     pub reason: String,
 }
 
+#[derive(Clone, serde::Serialize)]
+pub struct HybridBellEvent {
+    pub flowing: bool,
+}
+
 /// What `tick` does when the running phase reaches zero.
 #[derive(Debug, PartialEq)]
 enum Expiry {
-    HybridBell,
+    /// The Hybrid focus reached its bell. `flowing`: it carried on as Flowtime
+    /// by itself (the user opted in); otherwise it waits at zero for a choice.
+    HybridBell { flowing: bool },
     Advanced { previous: Phase, next: Phase, hold: bool },
 }
 
@@ -387,13 +394,11 @@ impl EngineHandle {
         if !in_focus {
             return (eng.focus_secs_completed, snap.cycle, false);
         }
-        let at_hybrid_bell = snap.mode == TechniqueMode::Hybrid
-            && !snap.hybrid_switched
-            && snap.paused
-            && snap.remaining_secs == 0
-            && snap.duration_secs > 0;
+        // At the bell, or flowing past it, the fixed focus is done.
+        let past_hybrid_bell = snap.mode == TechniqueMode::Hybrid
+            && (snap.hybrid_switched || (snap.paused && snap.remaining_secs == 0 && snap.duration_secs > 0));
         let focus = eng.focus_secs_completed + snap.elapsed_secs.max(0);
-        if at_hybrid_bell {
+        if past_hybrid_bell {
             return (focus, snap.cycle + 1, false);
         }
         (focus, snap.cycle, true)
@@ -408,6 +413,17 @@ impl EngineHandle {
         if eng.snapshot.hybrid_switched && eng.snapshot.is_flow {
             return Ok(eng.snapshot.clone());
         }
+        Self::switch_to_flow(&mut eng);
+        let snap = eng.snapshot.clone();
+        drop(eng);
+        self.emit_tick(app);
+        self.update_tray(app);
+        Ok(snap)
+    }
+
+    /// Turn the Hybrid focus into a Flowtime count-up that carries on from the
+    /// time already focused.
+    fn switch_to_flow(eng: &mut Engine) {
         eng.snapshot.hybrid_switched = true;
         eng.snapshot.is_flow = true;
         let tech_focus = eng.technique.as_ref().map(|t| t.focus_secs).unwrap_or(25 * 60);
@@ -425,12 +441,7 @@ impl EngineHandle {
         eng.snapshot.remaining_secs = 0;
         eng.snapshot.elapsed_secs = already;
         eng.halfway_sent = true;
-        Self::mark_clocks(&mut eng);
-        let snap = eng.snapshot.clone();
-        drop(eng);
-        self.emit_tick(app);
-        self.update_tray(app);
-        Ok(snap)
+        Self::mark_clocks(eng);
     }
 
     /// Count the time away as focus, then carry on.
@@ -444,9 +455,9 @@ impl EngineHandle {
         };
         match expiry {
             None => self.resume(app),
-            Some(Expiry::HybridBell) => {
+            Some(Expiry::HybridBell { flowing }) => {
                 self.emit_tick(app);
-                let _ = app.emit("hybrid-bell", ());
+                let _ = app.emit("hybrid-bell", HybridBellEvent { flowing });
                 self.update_tray(app);
                 Ok(self.snapshot())
             }
@@ -517,15 +528,20 @@ impl EngineHandle {
                 if rem_secs <= 0 {
                     let loc = crate::i18n::resolve_locale(&eng.settings.locale);
                     match Self::expire_phase(&mut eng) {
-                        Expiry::HybridBell => {
+                        Expiry::HybridBell { flowing } => {
+                            let body = if flowing {
+                                "notifications.hybridFlowingBody"
+                            } else {
+                                "notifications.hybridBody"
+                            };
                             notifications.push((
                                 crate::i18n::t(&loc, "notifications.focusComplete"),
-                                crate::i18n::t(&loc, "notifications.hybridBody"),
+                                crate::i18n::t(&loc, body),
                             ));
                             drop(eng);
                             self.notify(app, &notifications);
                             self.emit_tick(app);
-                            let _ = app.emit("hybrid-bell", ());
+                            let _ = app.emit("hybrid-bell", HybridBellEvent { flowing });
                             self.update_tray(app);
                             return;
                         }
@@ -590,13 +606,19 @@ impl EngineHandle {
     /// (held at its start when auto-continue is off).
     fn expire_phase(eng: &mut Engine) -> Expiry {
         let previous = eng.snapshot.phase;
-        // Hybrid: at the focus bell, pause at zero. "Keep flowing" switches to
-        // Flowtime (continue_as_flow); "Take a break" skips to the break.
+        // Hybrid: at the focus bell, "keep flowing past the bell" carries the focus
+        // on as Flowtime, so ignoring the bell keeps counting. Otherwise pause at zero:
+        // "Keep flowing" switches to Flowtime (continue_as_flow); "Take a break"
+        // skips to the break.
         if previous == Phase::Focus && eng.snapshot.mode == TechniqueMode::Hybrid && !eng.snapshot.hybrid_switched {
             eng.snapshot.remaining_secs = 0;
             eng.phase_deadline = None;
+            if eng.settings.hybrid_keep_flowing {
+                Self::switch_to_flow(eng);
+                return Expiry::HybridBell { flowing: true };
+            }
             eng.snapshot.paused = true;
-            return Expiry::HybridBell;
+            return Expiry::HybridBell { flowing: false };
         }
         Self::complete_phase(eng, false);
         let hold = !eng.settings.auto_continue && eng.snapshot.running;
@@ -1189,15 +1211,48 @@ mod tests {
     }
 
     #[test]
-    fn hybrid_bell_rings_whatever_auto_continue_says() {
-        for auto in [true, false] {
-            let mut eng = started(technique(TechniqueMode::Hybrid));
-            eng.settings.auto_continue = auto;
-            assert_eq!(EngineHandle::expire_phase(&mut eng), Expiry::HybridBell);
-            assert_eq!(eng.snapshot.phase, Phase::Focus);
-            assert!(eng.snapshot.paused && !eng.snapshot.awaiting_start);
-            assert_eq!(eng.snapshot.remaining_secs, 0);
-        }
+    fn hybrid_bell_waits_at_zero_by_default() {
+        let mut eng = started(technique(TechniqueMode::Hybrid));
+        assert!(!eng.settings.hybrid_keep_flowing);
+        assert_eq!(EngineHandle::expire_phase(&mut eng), Expiry::HybridBell { flowing: false });
+        assert_eq!(eng.snapshot.phase, Phase::Focus);
+        assert!(eng.snapshot.paused && !eng.snapshot.awaiting_start);
+        assert_eq!(eng.snapshot.remaining_secs, 0);
+    }
+
+    #[test]
+    fn hybrid_bell_keeps_flowing_when_asked_to() {
+        let mut eng = started(technique(TechniqueMode::Hybrid));
+        eng.settings.hybrid_keep_flowing = true;
+        eng.snapshot.elapsed_secs = 25 * 60;
+        assert_eq!(EngineHandle::expire_phase(&mut eng), Expiry::HybridBell { flowing: true });
+        assert_eq!(eng.snapshot.phase, Phase::Focus);
+        assert!(!eng.snapshot.paused);
+        assert!(eng.snapshot.is_flow && eng.snapshot.hybrid_switched);
+        assert_eq!(eng.snapshot.elapsed_secs, 25 * 60, "the count-up carries on from the bell");
+        let started = eng.phase_started.expect("count-up clock");
+        assert!(started.elapsed() >= Duration::from_secs(25 * 60 - 1));
+    }
+
+    #[test]
+    fn flowing_past_the_hybrid_bell_takes_a_break_sized_to_all_the_focus() {
+        let mut eng = started(technique(TechniqueMode::Hybrid));
+        eng.settings.hybrid_keep_flowing = true;
+        EngineHandle::expire_phase(&mut eng);
+        eng.snapshot.elapsed_secs = 40 * 60;
+        EngineHandle::complete_phase(&mut eng, true);
+        assert_eq!(eng.snapshot.phase, Phase::ShortBreak);
+        assert_eq!(eng.snapshot.duration_secs, 8 * 60);
+        assert_eq!(eng.focus_secs_completed, 40 * 60);
+    }
+
+    #[test]
+    fn stopping_while_flowing_past_the_hybrid_bell_is_a_finished_focus() {
+        let mut eng = started(technique(TechniqueMode::Hybrid));
+        eng.settings.hybrid_keep_flowing = true;
+        EngineHandle::expire_phase(&mut eng);
+        eng.snapshot.elapsed_secs = 30 * 60;
+        assert_eq!(EngineHandle::stop_tally(&eng), (30 * 60, 1, false));
     }
 
     #[test]
@@ -1320,7 +1375,7 @@ mod tests {
         let mut eng = started(technique(TechniqueMode::Hybrid));
         eng.snapshot.remaining_secs = 0;
         eng.snapshot.elapsed_secs = 25 * 60;
-        assert_eq!(EngineHandle::expire_phase(&mut eng), Expiry::HybridBell);
+        assert_eq!(EngineHandle::expire_phase(&mut eng), Expiry::HybridBell { flowing: false });
         assert_eq!(EngineHandle::stop_tally(&eng), (25 * 60, 1, false));
     }
 

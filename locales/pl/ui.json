@@ -20,6 +20,7 @@
     "cycle": " · cykl {{count}}",
     "flowing": " · w przepływie",
     "hybridBell": "Gong skupienia — zrób przerwę albo płyń dalej.",
+    "hybridBellFlowing": "Gong skupienia — płyniesz dalej. Zrób przerwę, kiedy zechcesz.",
     "keepFlowing": "Płyń dalej",
     "takeBreak": "Zrób przerwę",
     "workingOn": "Pracuję nad…",
@@ -107,6 +108,7 @@
     "openAbout": "Pomoc i informacje…",
     "techniques": "Techniki",
     "manageTechniques": "Zarządzaj technikami",
+    "hybridKeepFlowing": "Hybryda: płyń dalej po gongu",
     "techniquesMeta": "Twoje: {{mine}} · Wbudowane: {{builtIn}}",
     "hotkeys": "Skróty globalne",
     "hotkeysHint": "Działają także, gdy Tempura jest w tle. Żaden nie jest aktywny, dopóki go nie nagrasz, a każdy wymaga Ctrl, Alt lub Super.",
@@ -308,6 +310,7 @@
   "notifications": {
     "focusComplete": "Skupienie skończone",
     "hybridBody": "Zrób przerwę albo płyń dalej poza gong.",
+    "hybridFlowingBody": "Płyniesz dalej. Zrób przerwę, kiedy zechcesz.",
     "breakComplete": "Przerwa skończona",
     "longBreakComplete": "Długa przerwa skończona",
     "appName": "Tempura",

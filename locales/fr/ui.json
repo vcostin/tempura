@@ -20,6 +20,7 @@
     "cycle": " · cycle {{count}}",
     "flowing": " · en flow",
     "hybridBell": "Gong de focus — prenez une pause, ou continuez dans le flow.",
+    "hybridBellFlowing": "Gong de focus — vous restez dans le flow. Prenez une pause quand vous voulez.",
     "keepFlowing": "Rester dans le flow",
     "takeBreak": "Prendre une pause",
     "workingOn": "En train de…",
@@ -105,6 +106,7 @@
     "openAbout": "Aide et à propos…",
     "techniques": "Techniques",
     "manageTechniques": "Gérer les techniques",
+    "hybridKeepFlowing": "Hybride : rester dans le flow après le gong",
     "techniquesMeta": "Les vôtres : {{mine}} · Intégrées : {{builtIn}}",
     "hotkeys": "Raccourcis globaux",
     "hotkeysHint": "Ils fonctionnent même quand Tempura est en arrière-plan. Aucun n’est actif tant que vous n’en enregistrez pas, et chacun demande Ctrl, Alt ou Super.",
@@ -306,6 +308,7 @@
   "notifications": {
     "focusComplete": "Focus terminé",
     "hybridBody": "Prenez une pause, ou continuez dans le flow au-delà du gong.",
+    "hybridFlowingBody": "Vous restez dans le flow. Prenez une pause quand vous voulez.",
     "breakComplete": "Pause terminée",
     "longBreakComplete": "Pause longue terminée",
     "appName": "Tempura",

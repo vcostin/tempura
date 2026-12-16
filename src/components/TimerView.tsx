@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { formatClock, formatMinutes, phaseLabel } from "../lib/api";
 import { techniqueDisplayName } from "../lib/techniqueGuide";
 import { offersToCountAway, showsPaused, startPhaseKey } from "../lib/timerLabels";
-import type { DayStats, Technique, TimerSnapshot } from "../lib/types";
+import type { DayStats, HybridBell, Technique, TimerSnapshot } from "../lib/types";
 import { BrandHeader } from "./BrandHeader";
 import { ProgressRing } from "./ProgressRing";
 import { RhythmCard } from "./RhythmCard";
@@ -22,7 +22,7 @@ interface Props {
   stats: DayStats | null;
   /** Focus seconds per local hour today; null until loaded. */
   todayHours: number[] | null;
-  hybridBell: boolean;
+  hybridBell: HybridBell;
   workingOn: string;
   onWorkingOn: (value: string) => void;
   onStart: () => void;
@@ -164,7 +164,7 @@ export function TimerView(props: Props) {
           </div>
         </div>
 
-        {props.hybridBell && (
+        {props.hybridBell === "waiting" && (
           <div className="hybrid-banner" role="status">
             <span>{t("timer.hybridBell")}</span>
             <div className="row">
@@ -172,6 +172,17 @@ export function TimerView(props: Props) {
                 {t("timer.keepFlowing")}
               </button>
               <button type="button" className="btn btn-ghost" onClick={props.onResume}>
+                {t("timer.takeBreak")}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {props.hybridBell === "flowing" && (
+          <div className="hybrid-banner" role="status">
+            <span>{t("timer.hybridBellFlowing")}</span>
+            <div className="row">
+              <button type="button" className="btn btn-ghost" onClick={props.onSkip}>
                 {t("timer.takeBreak")}
               </button>
             </div>

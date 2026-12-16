@@ -20,6 +20,7 @@
     "cycle": " · 사이클 {{count}}",
     "flowing": " · 플로 중",
     "hybridBell": "집중 벨 — 쉬거나 계속 흐르세요.",
+    "hybridBellFlowing": "집중 벨 — 계속 흐르는 중입니다. 준비되면 쉬세요.",
     "keepFlowing": "계속 흐르기",
     "takeBreak": "휴식하기",
     "workingOn": "작업 중…",
@@ -105,6 +106,7 @@
     "openAbout": "도움말 및 정보…",
     "techniques": "기법",
     "manageTechniques": "기법 관리",
+    "hybridKeepFlowing": "하이브리드: 벨 이후에도 계속 흐르기",
     "techniquesMeta": "내 기법: {{mine}} · 기본 제공: {{builtIn}}",
     "hotkeys": "전역 단축키",
     "hotkeysHint": "Tempura가 백그라운드에 있어도 작동해요. 직접 기록하기 전에는 아무것도 등록되지 않으며, 각 단축키에는 Ctrl, Alt 또는 Super가 필요해요.",
@@ -306,6 +308,7 @@
   "notifications": {
     "focusComplete": "집중 완료",
     "hybridBody": "쉬거나 벨을 지나 계속 흐르세요.",
+    "hybridFlowingBody": "계속 흐르는 중입니다. 준비되면 쉬세요.",
     "breakComplete": "휴식 완료",
     "longBreakComplete": "긴 휴식 완료",
     "appName": "Tempura",

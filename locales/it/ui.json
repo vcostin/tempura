@@ -20,6 +20,7 @@
     "cycle": " · ciclo {{count}}",
     "flowing": " · in flusso",
     "hybridBell": "Gong di focus — fai una pausa, o continua a fluire.",
+    "hybridBellFlowing": "Gong di focus — continui a fluire. Fai una pausa quando vuoi.",
     "keepFlowing": "Continua a fluire",
     "takeBreak": "Fai una pausa",
     "workingOn": "Sto lavorando a…",
@@ -105,6 +106,7 @@
     "openAbout": "Aiuto e info…",
     "techniques": "Tecniche",
     "manageTechniques": "Gestisci tecniche",
+    "hybridKeepFlowing": "Ibrido: continua a fluire dopo il gong",
     "techniquesMeta": "Tue: {{mine}} · Integrate: {{builtIn}}",
     "hotkeys": "Scorciatoie globali",
     "hotkeysHint": "Funzionano anche con Tempura in background. Nessuna è attiva finché non ne registri una, e ognuna richiede Ctrl, Alt o Super.",
@@ -306,6 +308,7 @@
   "notifications": {
     "focusComplete": "Focus completato",
     "hybridBody": "Fai una pausa, o continua a fluire oltre il gong.",
+    "hybridFlowingBody": "Continui a fluire. Fai una pausa quando vuoi.",
     "breakComplete": "Pausa completata",
     "longBreakComplete": "Pausa lunga completata",
     "appName": "Tempura",

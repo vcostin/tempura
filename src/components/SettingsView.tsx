@@ -177,6 +177,16 @@ export function SettingsView(props: Props) {
             ›
           </span>
         </button>
+        <label className="toggle-row">
+          <span>{t("settings.hybridKeepFlowing")}</span>
+          <button
+            type="button"
+            className="toggle"
+            role="switch"
+            aria-checked={settings.hybridKeepFlowing}
+            onClick={() => void props.onPatch({ hybridKeepFlowing: !settings.hybridKeepFlowing })}
+          />
+        </label>
       </section>
 
       <p className="settings-foot">

@@ -127,6 +127,9 @@ pub struct AppSettings {
     /// Windows portable copy: "Update & restart" replaces its own exe. Default off:
     /// it only says a new version is out.
     pub portable_self_update: bool,
+    /// Hybrid: at the bell, carry on as Flowtime instead of pausing for a
+    /// choice. Default off.
+    pub hybrid_keep_flowing: bool,
 }
 
 /// Recorded system-wide shortcuts, like "Control+Alt+KeyP"; empty means not set.
@@ -157,6 +160,7 @@ impl Default for AppSettings {
             global_hotkeys: GlobalHotkeys::default(),
             menu_bar_countdown: true,
             portable_self_update: false,
+            hybrid_keep_flowing: false,
         }
     }
 }

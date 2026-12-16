@@ -20,6 +20,7 @@
     "cycle": " · الدورة {{count}}",
     "flowing": " · في التدفق",
     "hybridBell": "جرس التركيز — خذ استراحة أو واصل التدفق.",
+    "hybridBellFlowing": "جرس التركيز — ما زلت في التدفق. خذ استراحة حين تكون مستعدًا.",
     "keepFlowing": "واصل التدفق",
     "takeBreak": "خذ استراحة",
     "workingOn": "أعمل على…",
@@ -109,6 +110,7 @@
     "openAbout": "المساعدة وحول…",
     "techniques": "التقنيات",
     "manageTechniques": "إدارة التقنيات",
+    "hybridKeepFlowing": "هجين: واصل التدفق بعد الجرس",
     "techniquesMeta": "الخاصة بك: {{mine}} · المدمجة: {{builtIn}}",
     "hotkeys": "اختصارات عامة",
     "hotkeysHint": "تعمل حتى عندما يكون Tempura في الخلفية. لا يُسجَّل أي اختصار قبل أن تسجّله بنفسك، ويحتاج كل اختصار إلى Ctrl أو Alt أو Super.",
@@ -310,6 +312,7 @@
   "notifications": {
     "focusComplete": "انتهى التركيز",
     "hybridBody": "خذ استراحة أو واصل التدفق بعد الجرس.",
+    "hybridFlowingBody": "ما زلت في التدفق. خذ استراحة حين تكون مستعدًا.",
     "breakComplete": "انتهت الاستراحة",
     "longBreakComplete": "انتهت الاستراحة الطويلة",
     "appName": "Tempura",

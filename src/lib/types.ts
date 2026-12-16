@@ -5,6 +5,8 @@ export type TechniqueKind = "system" | "custom";
 
 /** How a technique runs its focus. The same names as `TechniqueMode` in Rust. */
 export type TechniqueMode = "classic" | "flowtime" | "hybrid";
+/** The Hybrid bell rang: waiting at zero for a choice, or flowing on by itself (opted in). */
+export type HybridBell = "waiting" | "flowing" | null;
 
 export interface Technique {
   id: string;
@@ -37,6 +39,8 @@ export interface AppSettings {
   notificationsEnabled: boolean;
   soundEnabled: boolean;
   halfwayTick: boolean;
+  /** Hybrid: carry on as Flowtime at the bell instead of pausing. */
+  hybridKeepFlowing: boolean;
   defaultTechniqueId: string;
   startMinimized: boolean;
   workingOn: string;

@@ -20,6 +20,7 @@
     "cycle": " · サイクル {{count}}",
     "flowing": " · フロー中",
     "hybridBell": "フォーカスのベル — 休憩するか、流れ続けるか。",
+    "hybridBellFlowing": "フォーカスのベル — 流れ続けています。準備ができたら休憩を。",
     "keepFlowing": "流れ続ける",
     "takeBreak": "休憩する",
     "workingOn": "取り組んでいること…",
@@ -105,6 +106,7 @@
     "openAbout": "ヘルプとこのアプリについて…",
     "techniques": "テクニック",
     "manageTechniques": "テクニックを管理",
+    "hybridKeepFlowing": "ハイブリッド：ベルの後も流れ続ける",
     "techniquesMeta": "自分: {{mine}} · 組み込み: {{builtIn}}",
     "hotkeys": "グローバルショートカット",
     "hotkeysHint": "Tempura がバックグラウンドにあっても使えます。記録するまで何も登録されず、Ctrl・Alt・Super のいずれかが必要です。",
@@ -306,6 +308,7 @@
   "notifications": {
     "focusComplete": "フォーカス完了",
     "hybridBody": "休憩するか、ベルを越えて流れ続けてください。",
+    "hybridFlowingBody": "流れ続けています。準備ができたら休憩を。",
     "breakComplete": "休憩完了",
     "longBreakComplete": "長い休憩完了",
     "appName": "Tempura",
