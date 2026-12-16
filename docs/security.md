@@ -269,9 +269,12 @@ These are easy to misread as stronger guarantees than they are.
 - **Capabilities list plugins, not app commands.**
   [`src-tauri/capabilities/default.json`](../src-tauri/capabilities/default.json)
   is lean (no shell / fs / http / opener plugins). Custom
-  `#[tauri::command]`s are still available to the `main` window unless
-  you add command ACLs. That is Tauri’s default, not a hole in the
-  JSON file.
+  `#[tauri::command]`s are still available to the `main` window, and to
+  the opt-in `mini` timer window, unless you add command ACLs. That is
+  Tauri’s default, not a hole in the JSON file.
+  [`capabilities/mini.json`](../src-tauri/capabilities/mini.json) grants
+  the mini window only event listening and dragging itself. It loads the
+  same bundle, so it is no new trust boundary.
 - **CSP** is `script-src 'self'` plus `freezePrototype`.
   `style-src` includes `'unsafe-inline'` for React. `connect-src` is
   IPC only; GitHub is reached from Rust (updater), not from page JS.
@@ -335,7 +338,8 @@ Worth keeping; do not “fix” these into something weaker.
 
 - **Lean capabilities** — events, window focus, the custom title bar's
   window controls (drag, minimize, maximize, close, always on top, and
-  reading maximized state), notification permission,
+  reading maximized state), notification permission (main window only;
+  the mini timer window gets events and dragging),
   autostart, updater, relaunch. No shell, fs, http, or
   opener plugins in `Cargo.toml`; the dialog and global-shortcut plugins
   added since are driven from Rust only and are not granted to the page.
