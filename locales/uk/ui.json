@@ -84,6 +84,7 @@
     "desktop": "Стільниця",
     "launchAtLogin": "Запускати після входу",
     "startMinimized": "Запускати згорнутим у лоток",
+    "miniTimer": "Мінітаймер поверх вікон",
     "menuBarCountdown": "Зворотний відлік у рядку меню",
     "quit": "Вийти з Tempura",
     "delete": "Видалити",
@@ -300,6 +301,7 @@
     "tooltipPaused": "Tempura · {{phase}} · Пауза",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "Продовжувати автоматично",
+    "miniTimer": "Мінітаймер",
     "menuBarCountdown": "Зворотний відлік у рядку меню",
     "startFocus": "Почати фокус",
     "startShortBreak": "Почати коротку перерву",
@@ -475,6 +477,11 @@
     "maximize": "Розгорнути",
     "restore": "Відновити",
     "alwaysOnTop": "Завжди згори",
+    "miniTimer": "Мінітаймер",
     "close": "Закрити"
+  },
+  "mini": {
+    "close": "Закрити мінітаймер",
+    "hint": "Двічі клацни, щоб відкрити Tempura"
   }
 }

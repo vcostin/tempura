@@ -130,6 +130,8 @@ pub struct AppSettings {
     /// Hybrid: at the bell, carry on as Flowtime instead of pausing for a
     /// choice. Default off.
     pub hybrid_keep_flowing: bool,
+    /// A small always-on-top window with the ring and the clock. Default off.
+    pub mini_timer: bool,
 }
 
 /// Recorded system-wide shortcuts, like "Control+Alt+KeyP"; empty means not set.
@@ -161,6 +163,7 @@ impl Default for AppSettings {
             menu_bar_countdown: true,
             portable_self_update: false,
             hybrid_keep_flowing: false,
+            mini_timer: false,
         }
     }
 }

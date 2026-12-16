@@ -41,6 +41,8 @@ export interface AppSettings {
   halfwayTick: boolean;
   /** Hybrid: carry on as Flowtime at the bell instead of pausing. */
   hybridKeepFlowing: boolean;
+  /** A small always-on-top window with the ring and the clock. */
+  miniTimer: boolean;
   defaultTechniqueId: string;
   startMinimized: boolean;
   workingOn: string;

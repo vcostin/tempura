@@ -83,6 +83,7 @@
     "desktop": "Desktop",
     "launchAtLogin": "Pornește la autentificare",
     "startMinimized": "Pornește minimizat în tavă",
+    "miniTimer": "Mini cronometru deasupra",
     "menuBarCountdown": "Numărătoare inversă în bara de meniu",
     "quit": "Închide Tempura",
     "delete": "Șterge",
@@ -299,6 +300,7 @@
     "tooltipPaused": "Tempura · {{phase}} · Pauză",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "Continuare automată",
+    "miniTimer": "Mini cronometru",
     "menuBarCountdown": "Numărătoare inversă în bara de meniu",
     "startFocus": "Pornește focusul",
     "startShortBreak": "Pornește pauza scurtă",
@@ -474,6 +476,11 @@
     "maximize": "Maximizează",
     "restore": "Restabilește",
     "alwaysOnTop": "Mereu deasupra",
+    "miniTimer": "Mini cronometru",
     "close": "Închide"
+  },
+  "mini": {
+    "close": "Închide mini cronometrul",
+    "hint": "Dublu clic pentru a deschide Tempura"
   }
 }

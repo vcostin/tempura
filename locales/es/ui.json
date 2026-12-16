@@ -82,6 +82,7 @@
     "desktop": "Escritorio",
     "launchAtLogin": "Abrir al iniciar sesión",
     "startMinimized": "Iniciar minimizado en la bandeja",
+    "miniTimer": "Mini temporizador siempre visible",
     "menuBarCountdown": "Cuenta atrás en la barra de menús",
     "quit": "Salir de Tempura",
     "delete": "Eliminar",
@@ -298,6 +299,7 @@
     "tooltipPaused": "Tempura · {{phase}} · En pausa",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "Continuar automáticamente",
+    "miniTimer": "Mini temporizador",
     "menuBarCountdown": "Cuenta atrás en la barra de menús",
     "startFocus": "Iniciar foco",
     "startShortBreak": "Iniciar pausa corta",
@@ -473,6 +475,11 @@
     "maximize": "Maximizar",
     "restore": "Restaurar",
     "alwaysOnTop": "Siempre visible",
+    "miniTimer": "Mini temporizador",
     "close": "Cerrar"
+  },
+  "mini": {
+    "close": "Cerrar mini temporizador",
+    "hint": "Doble clic para abrir Tempura"
   }
 }

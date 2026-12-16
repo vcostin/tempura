@@ -8,7 +8,7 @@ import type { Page } from "@playwright/test";
  */
 export async function installTauriMock(
   page: Page,
-  options: { settings?: Record<string, unknown>; portable?: boolean } = {},
+  options: { settings?: Record<string, unknown>; portable?: boolean; windowLabel?: string } = {},
 ) {
   await page.addInitScript((options) => {
     const now = "2026-01-01T00:00:00Z";
@@ -50,6 +50,7 @@ export async function installTauriMock(
       soundEnabled: true,
       halfwayTick: false,
       hybridKeepFlowing: false,
+      miniTimer: false,
       defaultTechniqueId: "classic",
       startMinimized: false,
       workingOn: "",
@@ -143,6 +144,10 @@ export async function installTauriMock(
       },
       list_techniques: () => techniques.map((t) => ({ ...t })),
       get_settings: () => settings,
+      set_mini_timer: (a) => {
+        settings = { ...settings, miniTimer: a.open };
+        emit("settings-updated", settings);
+      },
       update_settings: (a) => {
         // Like `AppSettings::validated`: the default technique is never hidden.
         settings = {
@@ -234,7 +239,10 @@ export async function installTauriMock(
 
     (window as any).__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener: () => {} };
     (window as any).__TAURI_INTERNALS__ = {
-      metadata: { currentWindow: { label: "main" }, currentWebview: { label: "main" } },
+      metadata: {
+        currentWindow: { label: options.windowLabel ?? "main" },
+        currentWebview: { label: options.windowLabel ?? "main" },
+      },
       transformCallback(callback: (payload: unknown) => void) {
         const id = nextCallback++;
         callbacks.set(id, callback);

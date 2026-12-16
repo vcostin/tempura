@@ -82,6 +82,7 @@
     "desktop": "Desktop",
     "launchAtLogin": "Starten bij aanmelden",
     "startMinimized": "Start geminimaliseerd naar het vak",
+    "miniTimer": "Minitimer bovenop",
     "menuBarCountdown": "Aftellen in de menubalk",
     "quit": "Tempura afsluiten",
     "delete": "Verwijderen",
@@ -298,6 +299,7 @@
     "tooltipPaused": "Tempura · {{phase}} · Gepauzeerd",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "Automatisch doorgaan",
+    "miniTimer": "Minitimer",
     "menuBarCountdown": "Aftellen in de menubalk",
     "startFocus": "Focus starten",
     "startShortBreak": "Korte pauze starten",
@@ -473,6 +475,11 @@
     "maximize": "Maximaliseren",
     "restore": "Herstellen",
     "alwaysOnTop": "Altijd bovenop",
+    "miniTimer": "Minitimer",
     "close": "Sluiten"
+  },
+  "mini": {
+    "close": "Minitimer sluiten",
+    "hint": "Dubbelklik om Tempura te openen"
   }
 }

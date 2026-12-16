@@ -82,6 +82,7 @@
     "desktop": "桌面",
     "launchAtLogin": "登录时启动",
     "startMinimized": "启动时最小化到托盘",
+    "miniTimer": "迷你计时器置顶",
     "menuBarCountdown": "在菜单栏显示倒计时",
     "quit": "退出 Tempura",
     "delete": "删除",
@@ -298,6 +299,7 @@
     "tooltipPaused": "Tempura · {{phase}} · 已暂停",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "自动继续",
+    "miniTimer": "迷你计时器",
     "menuBarCountdown": "菜单栏倒计时",
     "startFocus": "开始专注",
     "startShortBreak": "开始短休息",
@@ -473,6 +475,11 @@
     "maximize": "最大化",
     "restore": "还原",
     "alwaysOnTop": "置顶",
+    "miniTimer": "迷你计时器",
     "close": "关闭"
+  },
+  "mini": {
+    "close": "关闭迷你计时器",
+    "hint": "双击打开 Tempura"
   }
 }

@@ -5,6 +5,8 @@ mod engine;
 mod export;
 mod hotkeys;
 mod i18n;
+#[cfg(desktop)]
+mod mini;
 mod models;
 mod notify;
 mod open_url;
@@ -84,6 +86,8 @@ pub fn run() {
                 commands::open_feedback_url,
                 commands::request_quit,
                 commands::hide_to_tray,
+                commands::set_mini_timer,
+                commands::show_main_window,
                 commands::window_can_stay_on_top,
                 commands::open_download_page,
                 commands::install_portable_update,
@@ -140,6 +144,7 @@ pub fn run() {
                 tray::setup_tray(app.handle())?;
                 notify::init(app.handle());
                 hotkeys::apply(app.handle(), &settings.global_hotkeys);
+                mini::apply(app.handle(), settings.mini_timer);
             }
 
             let start_minimized = settings.start_minimized
@@ -161,6 +166,12 @@ pub fn run() {
         })
         .on_window_event(|window, event| {
             match event {
+                #[cfg(desktop)]
+                WindowEvent::CloseRequested { api, .. } if window.label() == mini::LABEL => {
+                    // Closed by the system (Alt+F4, say): turn it off, as its button does.
+                    api.prevent_close();
+                    mini::set_enabled(window.app_handle(), false);
+                }
                 WindowEvent::CloseRequested { api, .. } => {
                     let engine = window.app_handle().state::<EngineHandle>();
                     if !engine.allow_quit() {

@@ -165,7 +165,10 @@ pub fn update_settings(
     engine.load_settings(settings.clone());
     engine.update_tray(&app);
     #[cfg(desktop)]
-    crate::hotkeys::apply(&app, &settings.global_hotkeys);
+    {
+        crate::hotkeys::apply(&app, &settings.global_hotkeys);
+        crate::mini::apply(&app, settings.mini_timer);
+    }
     let _ = app.emit("settings-updated", &settings);
     Ok(settings)
 }
@@ -338,6 +341,22 @@ pub fn window_can_stay_on_top() -> bool {
     }
     #[cfg(not(target_os = "linux"))]
     true
+}
+
+/// Open or close the mini timer and remember it: the window menu, and the mini
+/// timer's own close button.
+#[tauri::command]
+pub fn set_mini_timer(app: AppHandle, open: bool) {
+    #[cfg(desktop)]
+    crate::mini::set_enabled(&app, open);
+    #[cfg(not(desktop))]
+    let _ = (app, open);
+}
+
+/// Bring the main window up, from the mini timer.
+#[tauri::command]
+pub fn show_main_window(app: AppHandle) {
+    crate::tray::restore_main(&app);
 }
 
 #[tauri::command]

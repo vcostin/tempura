@@ -83,6 +83,7 @@
     "desktop": "שולחן עבודה",
     "launchAtLogin": "הפעלה בכניסה",
     "startMinimized": "התחלה ממוזערת למגש",
+    "miniTimer": "מיני טיימר מעל החלונות",
     "menuBarCountdown": "ספירה לאחור בשורת התפריטים",
     "quit": "יציאה מ-Tempura",
     "delete": "מחיקה",
@@ -299,6 +300,7 @@
     "tooltipPaused": "Tempura · {{phase}} · מושהה",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "המשך אוטומטי",
+    "miniTimer": "מיני טיימר",
     "menuBarCountdown": "ספירה לאחור בשורת התפריטים",
     "startFocus": "התחלת מיקוד",
     "startShortBreak": "התחלת הפסקה קצרה",
@@ -474,6 +476,11 @@
     "maximize": "הגדלה",
     "restore": "שחזור",
     "alwaysOnTop": "תמיד למעלה",
+    "miniTimer": "מיני טיימר",
     "close": "סגירה"
+  },
+  "mini": {
+    "close": "סגירת המיני טיימר",
+    "hint": "לחיצה כפולה פותחת את Tempura"
   }
 }

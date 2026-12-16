@@ -86,6 +86,7 @@
     "desktop": "سطح المكتب",
     "launchAtLogin": "التشغيل عند تسجيل الدخول",
     "startMinimized": "البدء مصغّرًا في الصينية",
+    "miniTimer": "مؤقت مصغّر فوق النوافذ",
     "menuBarCountdown": "العد التنازلي في شريط القوائم",
     "quit": "إنهاء Tempura",
     "delete": "حذف",
@@ -302,6 +303,7 @@
     "tooltipPaused": "Tempura · {{phase}} · متوقف",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "المتابعة تلقائيًا",
+    "miniTimer": "المؤقت المصغّر",
     "menuBarCountdown": "العد التنازلي في شريط القوائم",
     "startFocus": "ابدأ التركيز",
     "startShortBreak": "ابدأ الاستراحة القصيرة",
@@ -477,6 +479,11 @@
     "maximize": "تكبير",
     "restore": "استعادة",
     "alwaysOnTop": "دائمًا في المقدمة",
+    "miniTimer": "المؤقت المصغّر",
     "close": "إغلاق"
+  },
+  "mini": {
+    "close": "إغلاق المؤقت المصغّر",
+    "hint": "انقر مرتين لفتح Tempura"
   }
 }

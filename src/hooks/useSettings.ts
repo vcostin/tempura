@@ -18,6 +18,7 @@ const defaultSettings: AppSettings = {
   soundEnabled: true,
   halfwayTick: false,
   hybridKeepFlowing: false,
+  miniTimer: false,
   defaultTechniqueId: "classic",
   startMinimized: false,
   workingOn: "",
@@ -87,7 +88,7 @@ export function useSettings() {
     void load();
   }, [desktop, commit]);
 
-  // The tray can change settings too (auto-continue, menu bar countdown); keep the window in step.
+  // The tray can change settings too (auto-continue, menu bar countdown, mini timer); keep the window in step.
   useEffect(() => {
     if (!isTauri()) return;
     let unlisten: (() => void) | undefined;
@@ -97,6 +98,7 @@ export function useSettings() {
         ...latest.current,
         autoContinue: e.payload.autoContinue,
         menuBarCountdown: e.payload.menuBarCountdown,
+        miniTimer: e.payload.miniTimer,
       });
     }).then((u) => {
       if (cancelled) u();

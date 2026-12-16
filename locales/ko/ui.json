@@ -82,6 +82,7 @@
     "desktop": "데스크톱",
     "launchAtLogin": "로그인 시 실행",
     "startMinimized": "트레이로 최소화하여 시작",
+    "miniTimer": "미니 타이머 항상 위에",
     "menuBarCountdown": "메뉴 막대에 카운트다운 표시",
     "quit": "Tempura 종료",
     "delete": "삭제",
@@ -298,6 +299,7 @@
     "tooltipPaused": "Tempura · {{phase}} · 일시정지",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "자동으로 계속",
+    "miniTimer": "미니 타이머",
     "menuBarCountdown": "메뉴 막대 카운트다운",
     "startFocus": "집중 시작",
     "startShortBreak": "짧은 휴식 시작",
@@ -473,6 +475,11 @@
     "maximize": "최대화",
     "restore": "이전 크기로",
     "alwaysOnTop": "항상 위에",
+    "miniTimer": "미니 타이머",
     "close": "닫기"
+  },
+  "mini": {
+    "close": "미니 타이머 닫기",
+    "hint": "두 번 클릭하면 Tempura가 열립니다"
   }
 }

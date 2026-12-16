@@ -136,6 +136,10 @@ impl EngineHandle {
         self.inner.lock().settings.auto_continue
     }
 
+    pub fn mini_timer(&self) -> bool {
+        self.inner.lock().settings.mini_timer
+    }
+
     pub fn menu_bar_countdown(&self) -> bool {
         self.inner.lock().settings.menu_bar_countdown
     }

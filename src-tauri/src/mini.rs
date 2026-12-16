@@ -1,0 +1,88 @@
+//! The mini timer: a small window with the ring and the clock that stays on top
+//! of other windows. Opt-in (`AppSettings::mini_timer`), off by default.
+
+use crate::engine::EngineHandle;
+use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, WebviewUrl, WebviewWindowBuilder};
+
+pub const LABEL: &str = "mini";
+
+/// Logical size of the window: the ring fills it.
+const SIZE: f64 = 132.0;
+/// Gap to the screen's edge when it first opens, in logical pixels.
+const MARGIN: f64 = 24.0;
+
+/// Open or close the mini timer to match the setting.
+pub fn apply(app: &AppHandle, open: bool) {
+    let app = app.clone();
+    // Built off the IPC handler: building a webview inside a sync command can
+    // deadlock on Windows.
+    tauri::async_runtime::spawn(async move {
+        match app.get_webview_window(LABEL) {
+            Some(win) if !open => {
+                let _ = win.destroy();
+            }
+            Some(win) => {
+                let _ = win.show();
+            }
+            None if open => {
+                if let Err(e) = build(&app) {
+                    eprintln!("tempura: couldn't open the mini timer: {e}");
+                }
+            }
+            None => {}
+        }
+    });
+}
+
+fn build(app: &AppHandle) -> tauri::Result<()> {
+    let builder = WebviewWindowBuilder::new(app, LABEL, WebviewUrl::default())
+        .title("Tempura")
+        .inner_size(SIZE, SIZE)
+        .resizable(false)
+        .maximizable(false)
+        .minimizable(false)
+        .decorations(false)
+        .always_on_top(true)
+        .visible_on_all_workspaces(true)
+        .skip_taskbar(true)
+        .shadow(false)
+        .focused(false);
+    // A round window where the platform allows a see-through one. macOS needs the
+    // private API for that, so there the mini timer is a square.
+    #[cfg(not(target_os = "macos"))]
+    let builder = builder.transparent(true);
+    let win = builder.build()?;
+    // Top right of the screen the main window is on.
+    let monitor = app
+        .get_webview_window("main")
+        .and_then(|w| w.current_monitor().ok().flatten())
+        .or_else(|| win.primary_monitor().ok().flatten());
+    if let Some(monitor) = monitor {
+        let scale = monitor.scale_factor();
+        let area = monitor.work_area();
+        let x = area.position.x + area.size.width as i32 - ((SIZE + MARGIN) * scale) as i32;
+        let y = area.position.y + (MARGIN * scale) as i32;
+        let _ = win.set_position(PhysicalPosition::new(x, y));
+    }
+    Ok(())
+}
+
+/// Turn the mini timer on or off and remember it, from the tray, the window
+/// menu or the mini timer's own close button.
+pub fn set_enabled(app: &AppHandle, open: bool) {
+    let state = app.state::<crate::AppState>();
+    let engine = app.state::<EngineHandle>();
+    let saved = {
+        let db = state.db.lock();
+        db.get_settings().ok().and_then(|mut settings| {
+            settings.mini_timer = open;
+            db.update_settings(&settings).ok().map(|_| settings)
+        })
+    };
+    if let Some(settings) = saved {
+        engine.load_settings(settings.clone());
+        let _ = app.emit("settings-updated", &settings);
+    }
+    apply(app, engine.mini_timer());
+    engine.update_tray(app);
+}

@@ -82,6 +82,7 @@
     "desktop": "Bureau",
     "launchAtLogin": "Lancer à la connexion",
     "startMinimized": "Démarrer réduit dans la zone de notification",
+    "miniTimer": "Mini minuteur au premier plan",
     "menuBarCountdown": "Compte à rebours dans la barre des menus",
     "quit": "Quitter Tempura",
     "delete": "Supprimer",
@@ -298,6 +299,7 @@
     "tooltipPaused": "Tempura · {{phase}} · En pause",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "Enchaîner automatiquement",
+    "miniTimer": "Mini minuteur",
     "menuBarCountdown": "Compte à rebours dans la barre des menus",
     "startFocus": "Lancer le focus",
     "startShortBreak": "Lancer la pause courte",
@@ -473,6 +475,11 @@
     "maximize": "Agrandir",
     "restore": "Restaurer",
     "alwaysOnTop": "Toujours au premier plan",
+    "miniTimer": "Mini minuteur",
     "close": "Fermer"
+  },
+  "mini": {
+    "close": "Fermer le mini minuteur",
+    "hint": "Double-cliquez pour ouvrir Tempura"
   }
 }

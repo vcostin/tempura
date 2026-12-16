@@ -82,6 +82,7 @@
     "desktop": "デスクトップ",
     "launchAtLogin": "ログイン時に起動",
     "startMinimized": "トレイに最小化して起動",
+    "miniTimer": "ミニタイマーを最前面に",
     "menuBarCountdown": "メニューバーにカウントダウンを表示",
     "quit": "Tempura を終了",
     "delete": "削除",
@@ -298,6 +299,7 @@
     "tooltipPaused": "Tempura · {{phase}} · 一時停止",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "自動で続ける",
+    "miniTimer": "ミニタイマー",
     "menuBarCountdown": "メニューバーにカウントダウン",
     "startFocus": "フォーカスを開始",
     "startShortBreak": "短い休憩を開始",
@@ -473,6 +475,11 @@
     "maximize": "最大化",
     "restore": "元のサイズに戻す",
     "alwaysOnTop": "常に手前に表示",
+    "miniTimer": "ミニタイマー",
     "close": "閉じる"
+  },
+  "mini": {
+    "close": "ミニタイマーを閉じる",
+    "hint": "ダブルクリックで Tempura を開く"
   }
 }
