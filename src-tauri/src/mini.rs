@@ -26,8 +26,10 @@ pub fn apply(app: &AppHandle) {
         // quick succession, every turn ends with the window closed.
         let open = app.state::<EngineHandle>().mini_timer();
         match app.get_webview_window(LABEL) {
+            // Hidden, not destroyed, and shown again next time: on macOS a
+            // destroyed window stayed behind, off screen, once per close.
             Some(win) if !open => {
-                let _ = win.destroy();
+                let _ = win.hide();
             }
             Some(win) => {
                 let _ = win.show();
@@ -71,8 +73,6 @@ fn build(app: &AppHandle) -> tauri::Result<()> {
     #[cfg(not(target_os = "macos"))]
     let builder = builder.transparent(true);
     let win = builder.build()?;
-    #[cfg(target_os = "macos")]
-    show_over_full_screen(&win);
     // Top right of the screen the main window is on.
     let monitor = app
         .get_webview_window("main")
@@ -108,19 +108,3 @@ pub fn set_enabled(app: &AppHandle, open: bool) {
     engine.update_tray(app);
 }
 
-/// macOS: let it join every Space, the full-screen ones of other apps included.
-#[cfg(target_os = "macos")]
-fn show_over_full_screen(win: &tauri::WebviewWindow) {
-    let w = win.clone();
-    let _ = win.run_on_main_thread(move || {
-        use objc2_app_kit::{NSWindow, NSWindowCollectionBehavior};
-        let Ok(ptr) = w.ns_window() else { return };
-        // SAFETY: Tauri's pointer to this window's NSWindow, used on the main thread.
-        let ns = unsafe { &*(ptr as *const NSWindow) };
-        ns.setCollectionBehavior(
-            ns.collectionBehavior()
-                | NSWindowCollectionBehavior::CanJoinAllSpaces
-                | NSWindowCollectionBehavior::FullScreenAuxiliary,
-        );
-    });
-}
