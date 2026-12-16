@@ -8,6 +8,7 @@
 export const ORIGIN = "https://vcostin.github.io/tempura/";
 export const REPO_URL = "https://github.com/vcostin/tempura";
 export const RELEASES_URL = `${REPO_URL}/releases`;
+export const DISCUSSIONS_URL = `${REPO_URL}/discussions`;
 export const LATEST_URL = `${RELEASES_URL}/latest`;
 
 export type Dir = "ltr" | "rtl";
@@ -133,7 +134,7 @@ const RUNTIME_KEYS = [
   "archAppleSilicon", "archIntel", "archArm64", "archX64",
 ] as const;
 
-const FAQ = ["Free", "Account", "Pomodoro", "Which", "Warn", "Update", "Mobile"] as const;
+const FAQ = ["Free", "Account", "Pomodoro", "Which", "Warn", "Update", "Mobile", "Feedback"] as const;
 
 export async function renderPage({ catalog, en, locales, version, suggestions }: PageInput): Promise<RenderedPage> {
   const { meta } = catalog;
@@ -222,7 +223,10 @@ export async function renderPage({ catalog, en, locales, version, suggestions }:
         mainEntity: FAQ.map((k) => ({
           "@type": "Question",
           name: site(`faq${k}Q`),
-          acceptedAnswer: { "@type": "Answer", text: site(`faq${k}A`) },
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: k === "Feedback" ? `${site(`faq${k}A`)} ${DISCUSSIONS_URL}` : site(`faq${k}A`),
+          },
         })),
       },
     ],
@@ -452,7 +456,9 @@ export async function renderPage({ catalog, en, locales, version, suggestions }:
     FAQ.map(
       (k) => `<details>
           <summary>${t(`faq${k}Q`)}</summary>
-          <p>${t(`faq${k}A`)}</p>
+          <p>${t(`faq${k}A`)}${
+        k === "Feedback" ? ` <a href="${DISCUSSIONS_URL}">${t("faqFeedbackLink")}</a>` : ""
+      }</p>
         </details>`,
     ).join("\n        ")
   }
