@@ -59,6 +59,9 @@ export const api = {
   openFeedbackUrl: () => invoke<void>("open_feedback_url"),
   requestQuit: () => invoke<void>("request_quit"),
   hideToTray: () => invoke<void>("hide_to_tray"),
+  /** Open or close the mini timer, and remember it. */
+  setMiniTimer: (open: boolean) => invoke<void>("set_mini_timer", { open }),
+  showMainWindow: () => invoke<void>("show_main_window"),
 };
 
 export function formatClock(totalSecs: number): string {

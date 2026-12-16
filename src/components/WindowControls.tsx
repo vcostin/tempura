@@ -2,6 +2,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { api } from "../lib/api";
 import { windowChrome } from "../lib/platform";
 import { CloseIcon } from "./CloseIcon";
 
@@ -153,6 +154,7 @@ export function WindowControls() {
 interface MenuState {
   maximized: boolean;
   onTop: boolean | null;
+  mini: boolean;
 }
 
 /**
@@ -165,11 +167,16 @@ let keptOnTop = false;
 
 async function readMenuState(): Promise<MenuState> {
   const win = getCurrentWindow();
-  const [maximized, canStay] = await Promise.all([
+  const [maximized, canStay, settings] = await Promise.all([
     win.isMaximized().catch(() => false),
     invoke<boolean>("window_can_stay_on_top").catch(() => false),
+    api.getSettings().catch(() => null),
   ]);
-  return { maximized: maximized === true, onTop: canStay === true ? keptOnTop : null };
+  return {
+    maximized: maximized === true,
+    onTop: canStay === true ? keptOnTop : null,
+    mini: settings?.miniTimer === true,
+  };
 }
 
 async function setKeptOnTop(onTop: boolean) {
@@ -259,6 +266,18 @@ function WindowMenu({
           {t("window.alwaysOnTop")}
         </button>
       )}
+      <button
+        type="button"
+        role="menuitemcheckbox"
+        aria-checked={state.mini}
+        tabIndex={-1}
+        onClick={run(() => api.setMiniTimer(!state.mini))}
+      >
+        <span className="window-menu-check" aria-hidden="true">
+          {state.mini ? "✓" : ""}
+        </span>
+        {t("window.miniTimer")}
+      </button>
       <div className="window-menu-sep" role="separator" />
       <button type="button" role="menuitem" tabIndex={-1} onClick={run(() => win.close())}>
         {t("window.close")}

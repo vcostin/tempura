@@ -20,6 +20,7 @@
     "cycle": " · цикл {{count}}",
     "flowing": " · у потоці",
     "hybridBell": "Гонг фокусу — зроби перерву або продовжуй плисти.",
+    "hybridBellFlowing": "Гонг фокусу — ти й далі в потоці. Зроби перерву, коли будеш готовий.",
     "keepFlowing": "Продовжити потік",
     "takeBreak": "Зробити перерву",
     "workingOn": "Працюю над…",
@@ -83,6 +84,7 @@
     "desktop": "Стільниця",
     "launchAtLogin": "Запускати після входу",
     "startMinimized": "Запускати згорнутим у лоток",
+    "miniTimer": "Мінітаймер поверх вікон",
     "menuBarCountdown": "Зворотний відлік у рядку меню",
     "quit": "Вийти з Tempura",
     "delete": "Видалити",
@@ -107,6 +109,7 @@
     "openAbout": "Довідка й про програму…",
     "techniques": "Техніки",
     "manageTechniques": "Керувати техніками",
+    "hybridKeepFlowing": "Гібрид: плисти далі після гонгу",
     "techniquesMeta": "Ваші: {{mine}} · Вбудовані: {{builtIn}}",
     "hotkeys": "Глобальні клавіші",
     "hotkeysHint": "Працюють, навіть коли Tempura у фоні. Жодна не діє, доки ти її не запишеш, і кожна потребує Ctrl, Alt або Super.",
@@ -298,6 +301,7 @@
     "tooltipPaused": "Tempura · {{phase}} · Пауза",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "Продовжувати автоматично",
+    "miniTimer": "Мінітаймер",
     "menuBarCountdown": "Зворотний відлік у рядку меню",
     "startFocus": "Почати фокус",
     "startShortBreak": "Почати коротку перерву",
@@ -308,6 +312,7 @@
   "notifications": {
     "focusComplete": "Фокус завершено",
     "hybridBody": "Зроби перерву або пливи далі повз гонг.",
+    "hybridFlowingBody": "Ти й далі в потоці. Зроби перерву, коли будеш готовий.",
     "breakComplete": "Перерву завершено",
     "longBreakComplete": "Довгу перерву завершено",
     "appName": "Tempura",
@@ -472,6 +477,11 @@
     "maximize": "Розгорнути",
     "restore": "Відновити",
     "alwaysOnTop": "Завжди згори",
+    "miniTimer": "Мінітаймер",
     "close": "Закрити"
+  },
+  "mini": {
+    "close": "Закрити мінітаймер",
+    "hint": "Двічі клацни, щоб відкрити Tempura"
   }
 }

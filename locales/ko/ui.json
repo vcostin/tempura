@@ -20,6 +20,7 @@
     "cycle": " · 사이클 {{count}}",
     "flowing": " · 플로 중",
     "hybridBell": "집중 벨 — 쉬거나 계속 흐르세요.",
+    "hybridBellFlowing": "집중 벨 — 계속 흐르는 중입니다. 준비되면 쉬세요.",
     "keepFlowing": "계속 흐르기",
     "takeBreak": "휴식하기",
     "workingOn": "작업 중…",
@@ -81,6 +82,7 @@
     "desktop": "데스크톱",
     "launchAtLogin": "로그인 시 실행",
     "startMinimized": "트레이로 최소화하여 시작",
+    "miniTimer": "미니 타이머 항상 위에",
     "menuBarCountdown": "메뉴 막대에 카운트다운 표시",
     "quit": "Tempura 종료",
     "delete": "삭제",
@@ -105,6 +107,7 @@
     "openAbout": "도움말 및 정보…",
     "techniques": "기법",
     "manageTechniques": "기법 관리",
+    "hybridKeepFlowing": "하이브리드: 벨 이후에도 계속 흐르기",
     "techniquesMeta": "내 기법: {{mine}} · 기본 제공: {{builtIn}}",
     "hotkeys": "전역 단축키",
     "hotkeysHint": "Tempura가 백그라운드에 있어도 작동해요. 직접 기록하기 전에는 아무것도 등록되지 않으며, 각 단축키에는 Ctrl, Alt 또는 Super가 필요해요.",
@@ -296,6 +299,7 @@
     "tooltipPaused": "Tempura · {{phase}} · 일시정지",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "자동으로 계속",
+    "miniTimer": "미니 타이머",
     "menuBarCountdown": "메뉴 막대 카운트다운",
     "startFocus": "집중 시작",
     "startShortBreak": "짧은 휴식 시작",
@@ -306,6 +310,7 @@
   "notifications": {
     "focusComplete": "집중 완료",
     "hybridBody": "쉬거나 벨을 지나 계속 흐르세요.",
+    "hybridFlowingBody": "계속 흐르는 중입니다. 준비되면 쉬세요.",
     "breakComplete": "휴식 완료",
     "longBreakComplete": "긴 휴식 완료",
     "appName": "Tempura",
@@ -470,6 +475,11 @@
     "maximize": "최대화",
     "restore": "이전 크기로",
     "alwaysOnTop": "항상 위에",
+    "miniTimer": "미니 타이머",
     "close": "닫기"
+  },
+  "mini": {
+    "close": "미니 타이머 닫기",
+    "hint": "두 번 클릭하면 Tempura가 열립니다"
   }
 }

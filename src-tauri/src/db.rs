@@ -406,6 +406,8 @@ fn read_legacy_settings(conn: &Connection) -> DbResult<AppSettings> {
             .unwrap_or(defaults.menu_bar_countdown),
         // Newer than the per-key rows: never saved there.
         portable_self_update: defaults.portable_self_update,
+        hybrid_keep_flowing: defaults.hybrid_keep_flowing,
+        mini_timer: defaults.mini_timer,
     })
 }
 

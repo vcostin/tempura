@@ -137,6 +137,16 @@ export function SettingsView(props: Props) {
               onClick={() => void props.onPatch({ startMinimized: !settings.startMinimized })}
             />
           </label>
+          <label className="toggle-row">
+            <span>{t("settings.miniTimer")}</span>
+            <button
+              type="button"
+              className="toggle"
+              role="switch"
+              aria-checked={settings.miniTimer}
+              onClick={() => void props.onPatch({ miniTimer: !settings.miniTimer })}
+            />
+          </label>
           {isMacPlatform() && (
             <label className="toggle-row">
               <span>{t("settings.menuBarCountdown")}</span>
@@ -177,6 +187,16 @@ export function SettingsView(props: Props) {
             ›
           </span>
         </button>
+        <label className="toggle-row">
+          <span>{t("settings.hybridKeepFlowing")}</span>
+          <button
+            type="button"
+            className="toggle"
+            role="switch"
+            aria-checked={settings.hybridKeepFlowing}
+            onClick={() => void props.onPatch({ hybridKeepFlowing: !settings.hybridKeepFlowing })}
+          />
+        </label>
       </section>
 
       <p className="settings-foot">

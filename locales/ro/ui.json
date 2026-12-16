@@ -20,6 +20,7 @@
     "cycle": " · ciclul {{count}}",
     "flowing": " · în flux",
     "hybridBell": "Gongul de focus — ia o pauză sau continuă fluxul.",
+    "hybridBellFlowing": "Gongul de focus — continui fluxul. Ia o pauză când ești gata.",
     "keepFlowing": "Continuă fluxul",
     "takeBreak": "Ia o pauză",
     "workingOn": "Lucrez la…",
@@ -82,6 +83,7 @@
     "desktop": "Desktop",
     "launchAtLogin": "Pornește la autentificare",
     "startMinimized": "Pornește minimizat în tavă",
+    "miniTimer": "Mini cronometru deasupra",
     "menuBarCountdown": "Numărătoare inversă în bara de meniu",
     "quit": "Închide Tempura",
     "delete": "Șterge",
@@ -106,6 +108,7 @@
     "openAbout": "Ajutor și despre…",
     "techniques": "Tehnici",
     "manageTechniques": "Gestionează tehnicile",
+    "hybridKeepFlowing": "Hibrid: continuă fluxul după gong",
     "techniquesMeta": "Ale tale: {{mine}} · Integrate: {{builtIn}}",
     "hotkeys": "Scurtături globale",
     "hotkeysHint": "Funcționează și când Tempura e în fundal. Niciuna nu e activă până nu înregistrezi una, și fiecare are nevoie de Ctrl, Alt sau Super.",
@@ -297,6 +300,7 @@
     "tooltipPaused": "Tempura · {{phase}} · Pauză",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "Continuare automată",
+    "miniTimer": "Mini cronometru",
     "menuBarCountdown": "Numărătoare inversă în bara de meniu",
     "startFocus": "Pornește focusul",
     "startShortBreak": "Pornește pauza scurtă",
@@ -307,6 +311,7 @@
   "notifications": {
     "focusComplete": "Focus terminat",
     "hybridBody": "Ia o pauză sau continuă fluxul după gong.",
+    "hybridFlowingBody": "Continui fluxul. Ia o pauză când ești gata.",
     "breakComplete": "Pauză terminată",
     "longBreakComplete": "Pauză lungă terminată",
     "appName": "Tempura",
@@ -471,6 +476,11 @@
     "maximize": "Maximizează",
     "restore": "Restabilește",
     "alwaysOnTop": "Mereu deasupra",
+    "miniTimer": "Mini cronometru",
     "close": "Închide"
+  },
+  "mini": {
+    "close": "Închide mini cronometrul",
+    "hint": "Dublu clic pentru a deschide Tempura"
   }
 }

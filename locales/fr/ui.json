@@ -20,6 +20,7 @@
     "cycle": " · cycle {{count}}",
     "flowing": " · en flow",
     "hybridBell": "Gong de focus — prenez une pause, ou continuez dans le flow.",
+    "hybridBellFlowing": "Gong de focus — vous restez dans le flow. Prenez une pause quand vous voulez.",
     "keepFlowing": "Rester dans le flow",
     "takeBreak": "Prendre une pause",
     "workingOn": "En train de…",
@@ -81,6 +82,7 @@
     "desktop": "Bureau",
     "launchAtLogin": "Lancer à la connexion",
     "startMinimized": "Démarrer réduit dans la zone de notification",
+    "miniTimer": "Mini minuteur au premier plan",
     "menuBarCountdown": "Compte à rebours dans la barre des menus",
     "quit": "Quitter Tempura",
     "delete": "Supprimer",
@@ -105,6 +107,7 @@
     "openAbout": "Aide et à propos…",
     "techniques": "Techniques",
     "manageTechniques": "Gérer les techniques",
+    "hybridKeepFlowing": "Hybride : rester dans le flow après le gong",
     "techniquesMeta": "Les vôtres : {{mine}} · Intégrées : {{builtIn}}",
     "hotkeys": "Raccourcis globaux",
     "hotkeysHint": "Ils fonctionnent même quand Tempura est en arrière-plan. Aucun n’est actif tant que vous n’en enregistrez pas, et chacun demande Ctrl, Alt ou Super.",
@@ -296,6 +299,7 @@
     "tooltipPaused": "Tempura · {{phase}} · En pause",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "Enchaîner automatiquement",
+    "miniTimer": "Mini minuteur",
     "menuBarCountdown": "Compte à rebours dans la barre des menus",
     "startFocus": "Lancer le focus",
     "startShortBreak": "Lancer la pause courte",
@@ -306,6 +310,7 @@
   "notifications": {
     "focusComplete": "Focus terminé",
     "hybridBody": "Prenez une pause, ou continuez dans le flow au-delà du gong.",
+    "hybridFlowingBody": "Vous restez dans le flow. Prenez une pause quand vous voulez.",
     "breakComplete": "Pause terminée",
     "longBreakComplete": "Pause longue terminée",
     "appName": "Tempura",
@@ -470,6 +475,11 @@
     "maximize": "Agrandir",
     "restore": "Restaurer",
     "alwaysOnTop": "Toujours au premier plan",
+    "miniTimer": "Mini minuteur",
     "close": "Fermer"
+  },
+  "mini": {
+    "close": "Fermer le mini minuteur",
+    "hint": "Double-cliquez pour ouvrir Tempura"
   }
 }

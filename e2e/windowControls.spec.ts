@@ -8,9 +8,9 @@ import { installTauriMock } from "./fixtures/tauriMock.ts";
  */
 const calls = (page: Page) => page.evaluate(() => (window as any).__tempuraMock.calls as string[]);
 
-for (const [locale, menu, minimize, maximize, close] of [
-  ["en", "Window menu", "Minimize", "Maximize", "Close"],
-  ["ar", "قائمة النافذة", "تصغير", "تكبير", "إغلاق"],
+for (const [locale, menu, minimize, maximize, close, mini] of [
+  ["en", "Window menu", "Minimize", "Maximize", "Close", "Mini timer"],
+  ["ar", "قائمة النافذة", "تصغير", "تكبير", "إغلاق", "المؤقت المصغّر"],
 ] as const) {
   test.describe(`window controls (${locale})`, () => {
     test.beforeEach(async ({ page }) => {
@@ -43,8 +43,8 @@ for (const [locale, menu, minimize, maximize, close] of [
       await mark.click();
       const list = page.getByRole("menu", { name: menu });
       await expect(list.getByRole("menuitem")).toHaveText([minimize, maximize, close]);
-      // No way to stay on top here (the mock says so, as Wayland would).
-      await expect(list.getByRole("menuitemcheckbox")).toHaveCount(0);
+      // No way to stay on top here (the mock says so, as Wayland would): only the mini timer.
+      await expect(list.getByRole("menuitemcheckbox")).toHaveText([mini]);
       await expect(list.getByRole("menuitem", { name: minimize })).toBeFocused();
       await page.keyboard.press("ArrowDown");
       await expect(list.getByRole("menuitem", { name: maximize })).toBeFocused();

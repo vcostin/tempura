@@ -34,6 +34,7 @@ struct TrayMenuItems {
     toggle: MenuItem<tauri::Wry>,
     skip: MenuItem<tauri::Wry>,
     auto_continue: CheckMenuItem<tauri::Wry>,
+    mini_timer: CheckMenuItem<tauri::Wry>,
     /// macOS only: the countdown beside the menu bar icon.
     menu_bar_countdown: Option<CheckMenuItem<tauri::Wry>>,
     settings: MenuItem<tauri::Wry>,
@@ -172,6 +173,14 @@ pub fn setup_tray(app: &AppHandle) -> tauri::Result<()> {
         app.state::<EngineHandle>().auto_continue(),
         None::<&str>,
     )?;
+    let mini_timer = CheckMenuItem::with_id(
+        app,
+        "mini_timer",
+        crate::i18n::t(&locale, "tray.miniTimer"),
+        true,
+        app.state::<EngineHandle>().mini_timer(),
+        None::<&str>,
+    )?;
     let menu_bar_countdown = if cfg!(target_os = "macos") {
         Some(CheckMenuItem::with_id(
             app,
@@ -224,6 +233,7 @@ pub fn setup_tray(app: &AppHandle) -> tauri::Result<()> {
             &toggle,
             &skip,
             &auto_continue,
+            &mini_timer,
         ],
     )?;
     if let Some(item) = &menu_bar_countdown {
@@ -237,6 +247,7 @@ pub fn setup_tray(app: &AppHandle) -> tauri::Result<()> {
         toggle,
         skip,
         auto_continue,
+        mini_timer,
         menu_bar_countdown,
         settings,
         about,
@@ -277,6 +288,10 @@ fn handle_menu(app: &AppHandle, id: &str) {
         "toggle" => crate::actions::run(app, crate::actions::Action::Toggle),
         "skip" => crate::actions::run(app, crate::actions::Action::Skip),
         "auto_continue" => toggle_setting(app, |s| s.auto_continue = !s.auto_continue),
+        "mini_timer" => {
+            let open = !app.state::<EngineHandle>().mini_timer();
+            crate::mini::set_enabled(app, open);
+        }
         "menu_bar_countdown" => toggle_setting(app, |s| s.menu_bar_countdown = !s.menu_bar_countdown),
         "settings" => {
             restore_main(app);
@@ -386,6 +401,12 @@ pub fn update_tray_ui(app: &AppHandle, snap: &TimerSnapshot) {
     let _ = items
         .auto_continue
         .set_text(crate::i18n::t(&locale, "tray.autoContinue"));
+    let _ = items
+        .mini_timer
+        .set_checked(app.state::<EngineHandle>().mini_timer());
+    let _ = items
+        .mini_timer
+        .set_text(crate::i18n::t(&locale, "tray.miniTimer"));
     if let Some(item) = &items.menu_bar_countdown {
         let _ = item.set_checked(app.state::<EngineHandle>().menu_bar_countdown());
         let _ = item.set_text(crate::i18n::t(&locale, "tray.menuBarCountdown"));

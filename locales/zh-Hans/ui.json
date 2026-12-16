@@ -20,6 +20,7 @@
     "cycle": " · 第 {{count}} 轮",
     "flowing": " · 心流中",
     "hybridBell": "专注铃 — 休息，或继续流动。",
+    "hybridBellFlowing": "专注铃 — 仍在流动中。准备好了就去休息。",
     "keepFlowing": "继续流动",
     "takeBreak": "去休息",
     "workingOn": "正在做…",
@@ -81,6 +82,7 @@
     "desktop": "桌面",
     "launchAtLogin": "登录时启动",
     "startMinimized": "启动时最小化到托盘",
+    "miniTimer": "迷你计时器置顶",
     "menuBarCountdown": "在菜单栏显示倒计时",
     "quit": "退出 Tempura",
     "delete": "删除",
@@ -105,6 +107,7 @@
     "openAbout": "帮助与关于…",
     "techniques": "技巧",
     "manageTechniques": "管理技巧",
+    "hybridKeepFlowing": "混合：铃声后继续流动",
     "techniquesMeta": "我的：{{mine}} · 内置：{{builtIn}}",
     "hotkeys": "全局快捷键",
     "hotkeysHint": "Tempura 在后台时也能使用。录制之前不会注册任何快捷键，并且每个都需要 Ctrl、Alt 或 Super。",
@@ -296,6 +299,7 @@
     "tooltipPaused": "Tempura · {{phase}} · 已暂停",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "自动继续",
+    "miniTimer": "迷你计时器",
     "menuBarCountdown": "菜单栏倒计时",
     "startFocus": "开始专注",
     "startShortBreak": "开始短休息",
@@ -306,6 +310,7 @@
   "notifications": {
     "focusComplete": "专注结束",
     "hybridBody": "休息一下，或越过铃声继续流动。",
+    "hybridFlowingBody": "仍在流动中。准备好了就去休息。",
     "breakComplete": "休息结束",
     "longBreakComplete": "长休息结束",
     "appName": "Tempura",
@@ -470,6 +475,11 @@
     "maximize": "最大化",
     "restore": "还原",
     "alwaysOnTop": "置顶",
+    "miniTimer": "迷你计时器",
     "close": "关闭"
+  },
+  "mini": {
+    "close": "关闭迷你计时器",
+    "hint": "双击打开 Tempura"
   }
 }

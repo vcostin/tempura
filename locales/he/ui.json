@@ -20,6 +20,7 @@
     "cycle": " · מחזור {{count}}",
     "flowing": " · בזרימה",
     "hybridBell": "פעמון מיקוד — קחו הפסקה או המשיכו לזרום.",
+    "hybridBellFlowing": "פעמון מיקוד — ממשיכים לזרום. קחו הפסקה כשתהיו מוכנים.",
     "keepFlowing": "להמשיך לזרום",
     "takeBreak": "לקחת הפסקה",
     "workingOn": "עובדים על…",
@@ -82,6 +83,7 @@
     "desktop": "שולחן עבודה",
     "launchAtLogin": "הפעלה בכניסה",
     "startMinimized": "התחלה ממוזערת למגש",
+    "miniTimer": "מיני טיימר מעל החלונות",
     "menuBarCountdown": "ספירה לאחור בשורת התפריטים",
     "quit": "יציאה מ-Tempura",
     "delete": "מחיקה",
@@ -106,6 +108,7 @@
     "openAbout": "עזרה ואודות…",
     "techniques": "טכניקות",
     "manageTechniques": "ניהול טכניקות",
+    "hybridKeepFlowing": "היברידי: להמשיך לזרום אחרי הפעמון",
     "techniquesMeta": "שלכם: {{mine}} · מובנות: {{builtIn}}",
     "hotkeys": "קיצורים גלובליים",
     "hotkeysHint": "הם פועלים גם כש־Tempura ברקע. אף אחד לא פעיל עד שמקליטים אחד, וכל קיצור צריך Ctrl, Alt או Super.",
@@ -297,6 +300,7 @@
     "tooltipPaused": "Tempura · {{phase}} · מושהה",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "המשך אוטומטי",
+    "miniTimer": "מיני טיימר",
     "menuBarCountdown": "ספירה לאחור בשורת התפריטים",
     "startFocus": "התחלת מיקוד",
     "startShortBreak": "התחלת הפסקה קצרה",
@@ -307,6 +311,7 @@
   "notifications": {
     "focusComplete": "המיקוד הסתיים",
     "hybridBody": "קחו הפסקה, או המשיכו לזרום מעבר לפעמון.",
+    "hybridFlowingBody": "ממשיכים לזרום. קחו הפסקה כשתהיו מוכנים.",
     "breakComplete": "ההפסקה הסתיימה",
     "longBreakComplete": "ההפסקה הארוכה הסתיימה",
     "appName": "Tempura",
@@ -471,6 +476,11 @@
     "maximize": "הגדלה",
     "restore": "שחזור",
     "alwaysOnTop": "תמיד למעלה",
+    "miniTimer": "מיני טיימר",
     "close": "סגירה"
+  },
+  "mini": {
+    "close": "סגירת המיני טיימר",
+    "hint": "לחיצה כפולה פותחת את Tempura"
   }
 }

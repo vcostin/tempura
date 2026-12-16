@@ -1,0 +1,103 @@
+/* The mini timer window (MiniTimer). The window is see-through and the disc is the whole of it. */
+:root[data-mini] {
+  background: transparent;
+}
+
+/* Not the main window's frame (on Linux the body draws its rounded border). */
+:root[data-mini] body {
+  background: transparent;
+  border-radius: 0;
+  clip-path: none;
+  box-shadow: none;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:root[data-mini] body::before {
+  content: none;
+}
+
+.mini {
+  position: fixed;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--surface-solid);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.mini > svg {
+  position: absolute;
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.mini-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.mini-clock {
+  margin: 0;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.mini-clock--long {
+  font-size: 1.2rem;
+}
+
+.mini-phase {
+  margin: 0;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.mini-close {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-muted);
+  background: var(--bg1);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.mini:hover .mini-close,
+.mini-close:focus-visible {
+  opacity: 1;
+}
+
+.mini-close:hover {
+  color: var(--ink);
+}

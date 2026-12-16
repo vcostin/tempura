@@ -20,6 +20,7 @@
     "cycle": " · ciclo {{count}}",
     "flowing": " · in flusso",
     "hybridBell": "Gong di focus — fai una pausa, o continua a fluire.",
+    "hybridBellFlowing": "Gong di focus — continui a fluire. Fai una pausa quando vuoi.",
     "keepFlowing": "Continua a fluire",
     "takeBreak": "Fai una pausa",
     "workingOn": "Sto lavorando a…",
@@ -81,6 +82,7 @@
     "desktop": "Desktop",
     "launchAtLogin": "Avvia all’accesso",
     "startMinimized": "Avvia minimizzato nell’area di notifica",
+    "miniTimer": "Mini timer in primo piano",
     "menuBarCountdown": "Conto alla rovescia nella barra dei menu",
     "quit": "Esci da Tempura",
     "delete": "Elimina",
@@ -105,6 +107,7 @@
     "openAbout": "Aiuto e info…",
     "techniques": "Tecniche",
     "manageTechniques": "Gestisci tecniche",
+    "hybridKeepFlowing": "Ibrido: continua a fluire dopo il gong",
     "techniquesMeta": "Tue: {{mine}} · Integrate: {{builtIn}}",
     "hotkeys": "Scorciatoie globali",
     "hotkeysHint": "Funzionano anche con Tempura in background. Nessuna è attiva finché non ne registri una, e ognuna richiede Ctrl, Alt o Super.",
@@ -296,6 +299,7 @@
     "tooltipPaused": "Tempura · {{phase}} · In pausa",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "Continua automaticamente",
+    "miniTimer": "Mini timer",
     "menuBarCountdown": "Conto alla rovescia nella barra dei menu",
     "startFocus": "Avvia focus",
     "startShortBreak": "Avvia pausa breve",
@@ -306,6 +310,7 @@
   "notifications": {
     "focusComplete": "Focus completato",
     "hybridBody": "Fai una pausa, o continua a fluire oltre il gong.",
+    "hybridFlowingBody": "Continui a fluire. Fai una pausa quando vuoi.",
     "breakComplete": "Pausa completata",
     "longBreakComplete": "Pausa lunga completata",
     "appName": "Tempura",
@@ -470,6 +475,11 @@
     "maximize": "Ingrandisci",
     "restore": "Ripristina",
     "alwaysOnTop": "Sempre in primo piano",
+    "miniTimer": "Mini timer",
     "close": "Chiudi"
+  },
+  "mini": {
+    "close": "Chiudi il mini timer",
+    "hint": "Doppio clic per aprire Tempura"
   }
 }

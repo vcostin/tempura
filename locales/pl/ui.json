@@ -20,6 +20,7 @@
     "cycle": " · cykl {{count}}",
     "flowing": " · w przepływie",
     "hybridBell": "Gong skupienia — zrób przerwę albo płyń dalej.",
+    "hybridBellFlowing": "Gong skupienia — płyniesz dalej. Zrób przerwę, kiedy zechcesz.",
     "keepFlowing": "Płyń dalej",
     "takeBreak": "Zrób przerwę",
     "workingOn": "Pracuję nad…",
@@ -83,6 +84,7 @@
     "desktop": "Pulpit",
     "launchAtLogin": "Uruchamiaj po zalogowaniu",
     "startMinimized": "Start zminimalizowany do zasobnika",
+    "miniTimer": "Minitimer na wierzchu",
     "menuBarCountdown": "Odliczanie na pasku menu",
     "quit": "Zakończ Tempura",
     "delete": "Usuń",
@@ -107,6 +109,7 @@
     "openAbout": "Pomoc i informacje…",
     "techniques": "Techniki",
     "manageTechniques": "Zarządzaj technikami",
+    "hybridKeepFlowing": "Hybryda: płyń dalej po gongu",
     "techniquesMeta": "Twoje: {{mine}} · Wbudowane: {{builtIn}}",
     "hotkeys": "Skróty globalne",
     "hotkeysHint": "Działają także, gdy Tempura jest w tle. Żaden nie jest aktywny, dopóki go nie nagrasz, a każdy wymaga Ctrl, Alt lub Super.",
@@ -298,6 +301,7 @@
     "tooltipPaused": "Tempura · {{phase}} · Pauza",
     "tooltipRunning": "Tempura · {{phase}} · {{time}}",
     "autoContinue": "Kontynuuj automatycznie",
+    "miniTimer": "Minitimer",
     "menuBarCountdown": "Odliczanie na pasku menu",
     "startFocus": "Rozpocznij skupienie",
     "startShortBreak": "Rozpocznij krótką przerwę",
@@ -308,6 +312,7 @@
   "notifications": {
     "focusComplete": "Skupienie skończone",
     "hybridBody": "Zrób przerwę albo płyń dalej poza gong.",
+    "hybridFlowingBody": "Płyniesz dalej. Zrób przerwę, kiedy zechcesz.",
     "breakComplete": "Przerwa skończona",
     "longBreakComplete": "Długa przerwa skończona",
     "appName": "Tempura",
@@ -472,6 +477,11 @@
     "maximize": "Maksymalizuj",
     "restore": "Przywróć",
     "alwaysOnTop": "Zawsze na wierzchu",
+    "miniTimer": "Minitimer",
     "close": "Zamknij"
+  },
+  "mini": {
+    "close": "Zamknij minitimer",
+    "hint": "Kliknij dwukrotnie, aby otworzyć Tempura"
   }
 }
