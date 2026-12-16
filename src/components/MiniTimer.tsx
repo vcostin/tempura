@@ -1,6 +1,6 @@
 import { listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { api, formatClock, phaseLabel } from "../lib/api";
 import { i18n } from "../lib/i18n";
@@ -19,7 +19,6 @@ export function MiniTimer() {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.mini = "true";
     const look = async (s: AppSettings) => {
       root.setAttribute("data-theme", s.theme);
       if (s.locale && i18n.language !== s.locale) await i18n.changeLanguage(s.locale);
@@ -42,12 +41,22 @@ export function MiniTimer() {
     };
   }, []);
 
-  // Not a drag region: Tauri's would take the double-click to maximize. The second
-  // press of a double-click arrives after the first one's drag, as `detail` 2.
+  // Not a drag region: the drag starts only once the pointer moves. Started on the
+  // press, the window manager takes the pointer (X11), and the second click of a
+  // double-click never reaches the page.
+  const press = useRef<{ x: number; y: number } | null>(null);
   function onMouseDown(e: MouseEvent) {
-    if (e.button !== 0) return;
-    if (e.detail >= 2) void api.showMainWindow();
-    else void getCurrentWindow().startDragging();
+    if (e.button === 0) press.current = { x: e.screenX, y: e.screenY };
+  }
+  function onMouseMove(e: MouseEvent) {
+    const from = press.current;
+    if (!from || (e.buttons & 1) === 0) {
+      press.current = null;
+      return;
+    }
+    if (Math.abs(e.screenX - from.x) + Math.abs(e.screenY - from.y) < 4) return;
+    press.current = null;
+    void getCurrentWindow().startDragging();
   }
 
   if (!snap) return null;
@@ -57,7 +66,14 @@ export function MiniTimer() {
   const phase = showsPaused(snap) ? t("phase.paused") : phaseLabel(snap.phase, t);
 
   return (
-    <div className="mini" title={t("mini.hint")} onMouseDown={onMouseDown}>
+    <div
+      className="mini"
+      title={t("mini.hint")}
+      onMouseDown={onMouseDown}
+      onMouseMove={onMouseMove}
+      onMouseUp={() => (press.current = null)}
+      onDoubleClick={() => void api.showMainWindow()}
+    >
       <ProgressRing snapshot={snap} />
       <div className="mini-center">
         <p className={clock.length > 5 ? "mini-clock mini-clock--long" : "mini-clock"}>{clock}</p>
@@ -69,6 +85,7 @@ export function MiniTimer() {
         aria-label={t("mini.close")}
         title={t("mini.close")}
         onMouseDown={(e) => e.stopPropagation()}
+        onDoubleClick={(e) => e.stopPropagation()}
         onClick={() => void api.setMiniTimer(false)}
       >
         <CloseIcon size={10} />

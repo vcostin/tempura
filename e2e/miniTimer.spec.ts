@@ -34,6 +34,18 @@ test.describe("mini timer window", () => {
     await expect(page.locator(".mini-clock")).toHaveText("1:02:05");
   });
 
+  test("a press drags only once the pointer moves", async ({ page }) => {
+    const drags = async () => (await calls(page)).filter((c) => c === "plugin:window|start_dragging").length;
+    await page.mouse.move(66, 90);
+    await page.mouse.down();
+    await page.mouse.up();
+    expect(await drags()).toBe(0);
+    await page.mouse.down();
+    await page.mouse.move(80, 100, { steps: 3 });
+    await page.mouse.up();
+    expect(await drags()).toBe(1);
+  });
+
   test("double-click opens Tempura; the × closes the mini timer", async ({ page }) => {
     await page.locator(".mini-clock").dblclick();
     expect(await calls(page)).toContain("show_main_window");

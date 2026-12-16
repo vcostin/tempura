@@ -11,6 +11,8 @@ import "./styles/mini.css";
 const isMini = isTauri() && getCurrentWindow().label === "mini";
 
 document.documentElement.dataset.chrome = windowChrome();
+// Before the first paint: mini.css takes the main window's frame off this one.
+if (isMini) document.documentElement.dataset.mini = "true";
 
 // The webview's own right-click menu (Reload, Inspect…) is for development. Release
 // builds keep only Tempura's own menus, and the text menu (cut, copy, paste) in fields.

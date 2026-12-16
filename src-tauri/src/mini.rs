@@ -54,8 +54,11 @@ fn build(app: &AppHandle) -> tauri::Result<()> {
         .skip_taskbar(true)
         .shadow(false)
         .focused(false);
-    // Linux: pinned by min = max size. GTK sizes a non-resizable window to the
-    // webview's natural size (about 200 x 250), not to the size asked for.
+    // Linux: pinned by min = max size, and left "resizable". GTK sizes a
+    // non-resizable window to the webview's natural size (200 x 250 on Wayland,
+    // 200 x 200 on X11), whether set at build or after. The cost: the few pixels
+    // at the very edge, mostly the see-through corners, take a drag as a resize
+    // that can't change anything.
     #[cfg(target_os = "linux")]
     let builder = builder.min_inner_size(SIZE, SIZE).max_inner_size(SIZE, SIZE);
     #[cfg(not(target_os = "linux"))]
