@@ -358,7 +358,7 @@
     "pointClockTitle": "Rust tient l’horloge",
     "pointClockBody": "Le compte à rebours appartient au côté natif, pour qu’une fenêtre masquée ou une machine endormie ne triche pas la session. Démarrer, pause, passer, réinitialiser, arrêter — l’infobulle de la zone de notification reste vive.",
     "pointTrayTitle": "Fermez. Ça reste.",
-    "pointTrayBody": "Tempura vit dans la zone de notification. Fermer la fenêtre la masque ; quitter est un choix délibéré depuis la zone ou Réglages. Lancez à la connexion si vous voulez qu’il attende avec la bouilloire.",
+    "pointTrayBody": "Tempura vit dans la zone de notification. Fermer la fenêtre la masque ; quitter est un choix délibéré depuis la zone ou Réglages. Lancez à la connexion si vous voulez qu’il attende avec la bouilloire. Envie de garder l’œil sur le temps ? Activez le mini minuteur, un petit anneau toujours au premier plan.",
     "pointLocalTitle": "Rien ne quitte la planche",
     "pointLocalBody": "Préréglages, réglages et historique sont dans le SQLite local sous le dossier de données de l’app. Pas de comptes, pas de cloud, pas de sync — licence MIT, à vous d’inspecter.",
     "installHeading": "Une fois atterri",

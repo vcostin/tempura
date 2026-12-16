@@ -360,7 +360,7 @@
     "pointClockTitle": "Rust trzyma zegar",
     "pointClockBody": "Odliczanie należy do strony natywnej, więc ukryte okno albo uśpiona maszyna nie oszukają sesji. Start, pauza, pomiń, reset, stop — dymka zasobnika zostaje żywa.",
     "pointTrayTitle": "Zamknij. Zostaje.",
-    "pointTrayBody": "Tempura żyje w zasobniku systemowym. Zamknięcie okna ją chowa; wyjście to świadomy wybór z zasobnika lub Ustawień. Uruchamiaj po zalogowaniu, jeśli ma czekać z czajnikiem.",
+    "pointTrayBody": "Tempura żyje w zasobniku systemowym. Zamknięcie okna ją chowa; wyjście to świadomy wybór z zasobnika lub Ustawień. Uruchamiaj po zalogowaniu, jeśli ma czekać z czajnikiem. Chcesz mieć czas na oku? Włącz minitimer, mały pierścień, który zostaje na wierzchu.",
     "pointLocalTitle": "Nic nie schodzi z deski",
     "pointLocalBody": "Presety, ustawienia i historia siedzą w lokalnym SQLite w katalogu danych aplikacji. Bez kont, bez chmury, bez synchronizacji — licencja MIT, twoje do wglądu.",
     "installHeading": "Gdy wyląduje",

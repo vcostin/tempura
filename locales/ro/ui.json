@@ -359,7 +359,7 @@
     "pointClockTitle": "Rust ține ceasul",
     "pointClockBody": "Numărătoarea inversă aparține părții native, astfel o fereastră ascunsă sau o mașină adormită nu trișează sesiunea. Start, pauză, sari, resetează, stop — tooltip-ul tăvii rămâne live.",
     "pointTrayTitle": "Închide-l. Rămâne.",
-    "pointTrayBody": "Tempura trăiește în tava de sistem. Închiderea ferestrei îl ascunde; ieșirea e o alegere deliberată din tavă sau Setări. Pornește la autentificare dacă vrei să aștepte cu ibricul.",
+    "pointTrayBody": "Tempura trăiește în tava de sistem. Închiderea ferestrei îl ascunde; ieșirea e o alegere deliberată din tavă sau Setări. Pornește la autentificare dacă vrei să aștepte cu ibricul. Vrei timpul mereu la vedere? Pornește mini cronometrul, un inel mic care rămâne deasupra.",
     "pointLocalTitle": "Nimic nu părăsește tocul",
     "pointLocalBody": "Presetări, setări și istoric stau în SQLite local sub directorul de date al aplicației. Fără conturi, fără cloud, fără sync — licență MIT, al tău de inspectat.",
     "installHeading": "După ce aterizează",

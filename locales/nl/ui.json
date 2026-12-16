@@ -358,7 +358,7 @@
     "pointClockTitle": "Rust houdt de klok",
     "pointClockBody": "Het aftellen hoort bij de native kant, zodat een verborgen venster of een slapende machine de sessie niet bedriegt. Start, pauze, overslaan, reset, stop — de tray-tooltip blijft live.",
     "pointTrayTitle": "Sluit het. Het blijft.",
-    "pointTrayBody": "Tempura leeft in het systeemvak. Het venster sluiten verbergt het; afsluiten is een bewuste keuze uit het vak of Instellingen. Starten bij aanmelden als je het bij de ketel wilt laten wachten.",
+    "pointTrayBody": "Tempura leeft in het systeemvak. Het venster sluiten verbergt het; afsluiten is een bewuste keuze uit het vak of Instellingen. Starten bij aanmelden als je het bij de ketel wilt laten wachten. De tijd altijd in zicht? Zet de minitimer aan, een kleine ring die bovenop blijft.",
     "pointLocalTitle": "Niets verlaat het bord",
     "pointLocalBody": "Presets, instellingen en geschiedenis zitten in lokale SQLite onder de app-datamap. Geen accounts, geen cloud, geen sync — MIT-licentie, van jou om te bekijken.",
     "installHeading": "Als het geland is",

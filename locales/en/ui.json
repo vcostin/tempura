@@ -369,7 +369,7 @@
     "pointClockTitle": "Rust holds the clock",
     "pointClockBody": "The countdown belongs to the native side, so a hidden window or a machine that slept does not cheat the session. Start, pause, skip, reset, stop — the tray tooltip stays live.",
     "pointTrayTitle": "Close it. It stays.",
-    "pointTrayBody": "Tempura lives in the system tray. Closing the window hides it; quitting is a deliberate choice from the tray or Settings. Launch at login if you want it waiting with the kettle.",
+    "pointTrayBody": "Tempura lives in the system tray. Closing the window hides it; quitting is a deliberate choice from the tray or Settings. Launch at login if you want it waiting with the kettle. Want the time in sight? Turn on the mini timer, a small ring that stays on top.",
     "pointLocalTitle": "Nothing leaves the board",
     "pointLocalBody": "Presets, settings, and history sit in local SQLite under the app data directory. No accounts, no cloud, no sync — MIT licensed, yours to inspect.",
     "installHeading": "After it lands",

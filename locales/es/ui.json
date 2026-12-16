@@ -358,7 +358,7 @@
     "pointClockTitle": "Rust sostiene el reloj",
     "pointClockBody": "La cuenta atrás pertenece al lado nativo, así que una ventana oculta o un equipo que se durmió no engañan la sesión. Empezar, pausar, saltar, reiniciar, parar — el tooltip de la bandeja sigue vivo.",
     "pointTrayTitle": "Ciérrala. Se queda.",
-    "pointTrayBody": "Tempura vive en la bandeja del sistema. Cerrar la ventana la oculta; salir es una decisión deliberada desde la bandeja o Ajustes. Ábrela al iniciar sesión si quieres que espere junto al hervidor.",
+    "pointTrayBody": "Tempura vive en la bandeja del sistema. Cerrar la ventana la oculta; salir es una decisión deliberada desde la bandeja o Ajustes. Ábrela al iniciar sesión si quieres que espere junto al hervidor. ¿Quieres ver el tiempo? Activa el mini temporizador, un pequeño anillo siempre visible.",
     "pointLocalTitle": "Nada sale del tablero",
     "pointLocalBody": "Ajustes preestablecidos, configuración e historial están en SQLite local bajo el directorio de datos de la app. Sin cuentas, sin nube, sin sincronización — licencia MIT, tuya para inspeccionar.",
     "installHeading": "Cuando ya aterrizó",

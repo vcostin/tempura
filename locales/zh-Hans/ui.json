@@ -358,7 +358,7 @@
     "pointClockTitle": "Rust 握住时钟",
     "pointClockBody": "倒计时属于原生一侧，所以隐藏的窗口或睡着的机器骗不了这次会话。开始、暂停、跳过、重置、停止 — 托盘提示一直活着。",
     "pointTrayTitle": "关掉它。它还在。",
-    "pointTrayBody": "Tempura 住在系统托盘。关窗口只是藏起来；退出是从托盘或设置里作出的明确选择。想让它和烧水壶一起等着，就登录时启动。",
+    "pointTrayBody": "Tempura 住在系统托盘。关窗口只是藏起来；退出是从托盘或设置里作出的明确选择。想让它和烧水壶一起等着，就登录时启动。想随时看到时间？打开迷你计时器，一个始终置顶的小圆环。",
     "pointLocalTitle": "什么都不离开案板",
     "pointLocalBody": "预设、设置和历史都在应用数据目录下的本地 SQLite 里。没有账号，没有云，没有同步 — MIT 许可，供你查看。",
     "installHeading": "落地之后",
