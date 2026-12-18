@@ -213,8 +213,11 @@ jobs:
           set -euo pipefail
           VERSION=$(deno eval "console.log(JSON.parse(Deno.readTextFileSync('src-tauri/tauri.conf.json')).version)")
           NAME="Tempura_${VERSION}_x64-portable.exe"
+          # First the exe the installers just shipped, then the portable one.
+          deno run --allow-read scripts/check-windows-gui.ts src-tauri/target/release/tempura.exe
           (cd src-tauri && cargo build --release --features "portable tauri/custom-protocol")
           cp src-tauri/target/release/tempura.exe "$NAME"
+          deno run --allow-read scripts/check-windows-gui.ts "$NAME"
           deno task tauri signer sign "$NAME"
           gh release upload "$GITHUB_REF_NAME" "$NAME" "$NAME.sig" --repo "$GITHUB_REPOSITORY" --clobber
 

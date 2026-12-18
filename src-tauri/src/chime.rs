@@ -51,9 +51,12 @@ pub fn play_if_desktop_wont(app: &AppHandle) {
         let desktop_plays = player == Player::XfceSettings
             && gtk::Settings::default().is_none_or(|s| s.is_gtk_enable_event_sounds());
         if !desktop_plays {
-            if let Err(e) = play() {
-                eprintln!("tempura: couldn't play the chime: {e}");
-            }
+            // Connecting to the sound server can block.
+            std::thread::spawn(|| {
+                if let Err(e) = play() {
+                    eprintln!("tempura: couldn't play the chime: {e}");
+                }
+            });
         }
     });
 }
