@@ -57,12 +57,16 @@
   font-size: 1.75rem;
   letter-spacing: -0.02em;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
 
 .mini-clock--long {
   font-size: 1.2rem;
+}
+
+/* Wider than the main clock's: glyph widths round up at this small size. */
+.mini-clock .clock-digit {
+  width: 0.64em;
 }
 
 .mini-phase {

@@ -6,6 +6,7 @@ import { api, formatClock, phaseLabel } from "../lib/api";
 import { i18n } from "../lib/i18n";
 import { showsPaused } from "../lib/timerLabels";
 import type { AppSettings, PhaseEvent, TimerSnapshot } from "../lib/types";
+import { Clock } from "./Clock";
 import { CloseIcon } from "./CloseIcon";
 import { ProgressRing } from "./ProgressRing";
 
@@ -86,7 +87,7 @@ export function MiniTimer() {
     >
       <ProgressRing snapshot={snap} />
       <div className="mini-center">
-        <p className={clock.length > 5 ? "mini-clock mini-clock--long" : "mini-clock"}>{clock}</p>
+        <Clock text={clock} className="mini-clock" placeholder={!live} />
         <p className="mini-phase">{phase}</p>
       </div>
       <button

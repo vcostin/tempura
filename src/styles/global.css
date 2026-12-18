@@ -577,7 +577,6 @@ button {
   font-size: min(clamp(3.5rem, 16vw, 4.75rem), 31cqmin);
   letter-spacing: -0.03em;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
   margin: 0;
 }
 
