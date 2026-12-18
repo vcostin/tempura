@@ -65,6 +65,11 @@
   font-size: 1.2rem;
 }
 
+/* The font draws its digits wider at this small size. */
+.mini-clock .clock-digit {
+  width: 0.64em;
+}
+
 .mini-phase {
   margin: 0;
   max-width: 80px;

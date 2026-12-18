@@ -29,6 +29,18 @@ test.describe("mini timer window", () => {
     await expect(page.locator(".window-controls")).toHaveCount(0);
   });
 
+  for (const [narrow, wide] of [[["11:11", 671], ["20:00", 1200]], [["1:11:11", 4271], ["3:00:00", 10800]]] as const) {
+    test(`the clock is as wide at ${narrow[0]} as at ${wide[0]}`, async ({ page }) => {
+      const widths: number[] = [];
+      for (const [text, remainingSecs] of [narrow, wide]) {
+        await push(page, { phase: "focus", running: true, durationSecs: 10800, remainingSecs });
+        await expect(page.locator(".mini-clock")).toHaveText(text);
+        widths.push(await page.locator(".mini-clock").evaluate((el) => el.getBoundingClientRect().width));
+      }
+      expect(widths[0]).toBeCloseTo(widths[1], 1);
+    });
+  }
+
   test("counts up while flowing", async ({ page }) => {
     await push(page, { phase: "focus", running: true, isFlow: true, durationSecs: 0, remainingSecs: 0, elapsedSecs: 3725 });
     await expect(page.locator(".mini-clock")).toHaveText("1:02:05");
@@ -54,6 +66,22 @@ test.describe("mini timer window", () => {
     await expect.poll(() => opened(page)).toEqual([false]);
   });
 });
+
+for (const locale of ["ar", "he"]) {
+  test(`the mini clock reads left to right in an RTL locale (${locale})`, async ({ page }) => {
+    await page.setViewportSize({ width: 132, height: 132 });
+    await installTauriMock(page, { windowLabel: "mini", settings: { miniTimer: true, locale } });
+    await page.goto("/");
+    await page.waitForSelector(".mini");
+    await page.evaluate(() =>
+      (window as any).__tempuraMock.setSnapshot({ running: true, phase: "focus", remainingSecs: 739, durationSecs: 900 }),
+    );
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.locator(".mini-clock")).toHaveText("12:19");
+    const xs = await page.locator(".clock-digit").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().x));
+    expect(xs).toEqual([...xs].sort((a, b) => a - b));
+  });
+}
 
 test("the window menu and Settings switch the mini timer", async ({ page }) => {
   await installTauriMock(page);

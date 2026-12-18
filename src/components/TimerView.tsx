@@ -6,6 +6,7 @@ import { techniqueDisplayName } from "../lib/techniqueGuide";
 import { offersToCountAway, showsPaused, startPhaseKey } from "../lib/timerLabels";
 import type { DayStats, HybridBell, Technique, TimerSnapshot } from "../lib/types";
 import { BrandHeader } from "./BrandHeader";
+import { ClockDigits } from "./ClockDigits";
 import { ProgressRing } from "./ProgressRing";
 import { RhythmCard } from "./RhythmCard";
 import { TechniqueSheet } from "./TechniqueSheet";
@@ -152,7 +153,7 @@ export function TimerView(props: Props) {
               {phaseText}
             </h2>
             <p className={clockText.length > 5 ? "clock clock--long" : "clock"} aria-hidden={showClock ? undefined : true}>
-              {fixedDigits(clockText)}
+              <ClockDigits text={clockText} />
             </p>
             {(shownName || selected) && (
               <p className="technique-name">
@@ -373,21 +374,5 @@ function SkipIcon() {
       <path d="M6.5 6.5v11l8-5.5-8-5.5Z" strokeLinejoin="round" />
       <path d="M17.5 6.5v11" strokeLinecap="round" />
     </svg>
-  );
-}
-
-/**
- * The display font has no tabular figures, so each digit gets a cell of the same
- * width; otherwise the clock jiggles sideways as it ticks.
- */
-function fixedDigits(text: string) {
-  return Array.from(text, (ch, i) =>
-    /[0-9–]/.test(ch) ? (
-      <span key={i} className="clock-digit">
-        {ch}
-      </span>
-    ) : (
-      ch
-    ),
   );
 }
