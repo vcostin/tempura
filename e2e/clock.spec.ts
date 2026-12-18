@@ -43,10 +43,12 @@ for (const [name, options, digits] of [
     await page.goto("/");
     await page.waitForSelector(digits);
     await expect(page.locator(digits)).toHaveAttribute("aria-hidden", "true");
+    const spoken = page.locator(`.visually-hidden:has(+ ${digits})`);
+    await expect(spoken).toHaveCount(0); // "––:––" says nothing.
     await page.evaluate(() =>
       (window as any).__tempuraMock.setSnapshot({ running: true, phase: "focus", remainingSecs: 11 * 60 + 18, durationSecs: 25 * 60 }),
     );
     await expect(page.locator(digits)).toHaveText("11:18");
-    await expect(page.locator(`.visually-hidden:has(+ ${digits})`)).toHaveText("11:18");
+    await expect(spoken).toHaveText("11:18");
   });
 }
