@@ -41,6 +41,27 @@ test.describe("mini timer window", () => {
     });
   }
 
+  test("the widest clocks stay inside the ring", async ({ page }) => {
+    for (const [text, remainingSecs] of [["20:00", 1200], ["10:00:00", 36000]] as const) {
+      await push(page, { phase: "focus", running: true, durationSecs: 36000, remainingSecs });
+      await expect(page.locator(".mini-clock")).toHaveText(text);
+      const gap = await page.evaluate(() => {
+        const track = document.querySelector(".mini svg circle")!;
+        const ring = track.getBoundingClientRect();
+        const scale = (track as SVGGraphicsElement).getScreenCTM()!.a;
+        const inner = (ring.width - parseFloat(getComputedStyle(track).strokeWidth) * scale) / 2;
+        const cx = ring.x + ring.width / 2;
+        const cy = ring.y + ring.height / 2;
+        const clock = document.querySelector(".mini-clock")!.getBoundingClientRect();
+        const reach = Math.max(
+          ...[clock.left, clock.right].flatMap((x) => [clock.top, clock.bottom].map((y) => Math.hypot(x - cx, y - cy))),
+        );
+        return inner - reach;
+      });
+      expect(gap).toBeGreaterThanOrEqual(0);
+    }
+  });
+
   test("counts up while flowing", async ({ page }) => {
     await push(page, { phase: "focus", running: true, isFlow: true, durationSecs: 0, remainingSecs: 0, elapsedSecs: 3725 });
     await expect(page.locator(".mini-clock")).toHaveText("1:02:05");
