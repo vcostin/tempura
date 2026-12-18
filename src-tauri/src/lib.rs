@@ -1,4 +1,6 @@
 mod actions;
+#[cfg(target_os = "linux")]
+mod chime;
 mod commands;
 mod db;
 mod engine;
@@ -126,6 +128,15 @@ pub fn run() {
 
             if cfg!(feature = "portable") {
                 portable::remove_old_copy();
+                #[cfg(windows)]
+                if let Err(e) = app
+                    .path()
+                    .app_data_dir()
+                    .map_err(|e| e.to_string())
+                    .and_then(|dir| portable::register_app_id(&app.config().identifier, &dir))
+                {
+                    eprintln!("tempura: couldn't register for notifications: {e}");
+                }
             }
 
             #[cfg(desktop)]

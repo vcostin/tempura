@@ -335,6 +335,9 @@ These are easy to misread as stronger guarantees than they are.
   wrapper in CI/dev allows it.
 - **Notification plugin** is permission-grant only. Phase banners go
   through Rust (`notify.rs`), not `notification:allow-notify`.
+- **Windows portable exe** writes one per-user registry key,
+  `HKCU\Software\Classes\AppUserModelId\app.tempura.focus` (a name and an
+  icon path), because Windows shows no notifications from an unknown app.
 
 ## What’s already solid
 
