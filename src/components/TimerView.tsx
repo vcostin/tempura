@@ -6,7 +6,7 @@ import { techniqueDisplayName } from "../lib/techniqueGuide";
 import { offersToCountAway, showsPaused, startPhaseKey } from "../lib/timerLabels";
 import type { DayStats, HybridBell, Technique, TimerSnapshot } from "../lib/types";
 import { BrandHeader } from "./BrandHeader";
-import { ClockDigits } from "./ClockDigits";
+import { Clock } from "./Clock";
 import { ProgressRing } from "./ProgressRing";
 import { RhythmCard } from "./RhythmCard";
 import { TechniqueSheet } from "./TechniqueSheet";
@@ -152,9 +152,7 @@ export function TimerView(props: Props) {
             <h2 className="phase-label is-enter" key={s.phase}>
               {phaseText}
             </h2>
-            <p className={clockText.length > 5 ? "clock clock--long" : "clock"} aria-hidden={showClock ? undefined : true}>
-              <ClockDigits text={clockText} />
-            </p>
+            <Clock text={clockText} className="clock" placeholder={!showClock} />
             {(shownName || selected) && (
               <p className="technique-name">
                 {shownName}
