@@ -11,7 +11,8 @@
 //! AppleScript so banners still appear.
 //!
 //! ## Linux / Windows
-//! Plain `notify_rust` text notifications (OS default attribution).
+//! Plain `notify_rust` text notifications (OS default attribution). The sound
+//! setting is applied per OS in `apply_sound`.
 
 #[cfg(target_os = "macos")]
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -112,7 +113,7 @@ fn show_inner(
 
     #[cfg(not(target_os = "macos"))]
     {
-        show_notify_rust(app, title, body)
+        show_notify_rust(app, title, body, silent)
     }
 }
 
@@ -174,10 +175,35 @@ fn show_macos_osascript(title: &str, body: &str, silent: bool) -> Result<(), Str
     }
 }
 
+/// notify-rust writes `<audio silent="true"/>` into the toast unless a sound is
+/// named. "Default" leaves `<audio>` out, so Windows plays the user's own
+/// notification sound. The name is case-sensitive; an unknown one is silent.
+#[cfg(windows)]
+fn apply_sound(notification: &mut notify_rust::Notification, silent: bool) {
+    if !silent {
+        notification.sound_name("Default");
+    }
+}
+
+/// With sound on, the desktop decides what to play. With sound off, the
+/// freedesktop `suppress-sound` hint asks it not to play anything.
+#[cfg(not(any(windows, target_os = "macos")))]
+fn apply_sound(notification: &mut notify_rust::Notification, silent: bool) {
+    if silent {
+        notification.hint(notify_rust::Hint::SuppressSound(true));
+    }
+}
+
 #[cfg(not(target_os = "macos"))]
-fn show_notify_rust(app: &AppHandle, title: &str, body: &str) -> Result<(), String> {
+fn show_notify_rust(
+    app: &AppHandle,
+    title: &str,
+    body: &str,
+    silent: bool,
+) -> Result<(), String> {
     let mut notification = notify_rust::Notification::new();
     notification.summary(title).body(body).appname("Tempura");
+    apply_sound(&mut notification, silent);
 
     #[cfg(windows)]
     {
@@ -221,5 +247,31 @@ pub fn backend_label() -> &'static str {
     #[cfg(not(target_os = "macos"))]
     {
         "notify-rust"
+    }
+}
+
+// notify-rust keeps these fields private, so the tests read its Debug output.
+#[cfg(all(test, not(target_os = "macos")))]
+mod tests {
+    use super::apply_sound;
+
+    fn debug_with(silent: bool) -> String {
+        let mut notification = notify_rust::Notification::new();
+        apply_sound(&mut notification, silent);
+        format!("{notification:?}")
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn windows_names_the_default_sound_only_when_sound_is_on() {
+        assert!(debug_with(false).contains(r#"sound_name: Some("Default")"#));
+        assert!(debug_with(true).contains("sound_name: None"));
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn linux_suppresses_sound_only_when_sound_is_off() {
+        assert!(debug_with(true).contains("SuppressSound(true)"));
+        assert!(!debug_with(false).contains("SuppressSound"));
     }
 }
