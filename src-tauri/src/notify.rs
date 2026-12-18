@@ -185,12 +185,15 @@ fn apply_sound(notification: &mut notify_rust::Notification, silent: bool) {
     }
 }
 
-/// With sound on, the desktop decides what to play. With sound off, the
-/// freedesktop `suppress-sound` hint asks it not to play anything.
+/// Desktops only play a sound the app names, so name the short chime from the
+/// freedesktop sound naming spec (`alarm-clock-elapsed` rings for seconds).
+/// With sound off, `suppress-sound` asks the desktop not to add its own.
 #[cfg(not(any(windows, target_os = "macos")))]
 fn apply_sound(notification: &mut notify_rust::Notification, silent: bool) {
     if silent {
         notification.hint(notify_rust::Hint::SuppressSound(true));
+    } else {
+        notification.sound_name("message-new-instant");
     }
 }
 
@@ -250,7 +253,7 @@ pub fn backend_label() -> &'static str {
     }
 }
 
-// notify-rust keeps these fields private, so the tests read its Debug output.
+// `sound_name` is private in notify-rust, so the tests read its Debug output.
 #[cfg(all(test, not(target_os = "macos")))]
 mod tests {
     use super::apply_sound;
@@ -270,8 +273,12 @@ mod tests {
 
     #[cfg(not(windows))]
     #[test]
-    fn linux_suppresses_sound_only_when_sound_is_off() {
-        assert!(debug_with(true).contains("SuppressSound(true)"));
-        assert!(!debug_with(false).contains("SuppressSound"));
+    fn linux_names_a_sound_when_on_and_suppresses_it_when_off() {
+        let on = debug_with(false);
+        assert!(on.contains(r#"SoundName("message-new-instant")"#));
+        assert!(!on.contains("SuppressSound"));
+        let off = debug_with(true);
+        assert!(off.contains("SuppressSound(true)"));
+        assert!(!off.contains("SoundName"));
     }
 }
