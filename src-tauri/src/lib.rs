@@ -1,4 +1,6 @@
 mod actions;
+#[cfg(target_os = "linux")]
+mod chime;
 mod commands;
 mod db;
 mod engine;

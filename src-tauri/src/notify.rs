@@ -185,15 +185,14 @@ fn apply_sound(notification: &mut notify_rust::Notification, silent: bool) {
     }
 }
 
-/// Desktops only play a sound the app names, so name the short chime from the
-/// freedesktop sound naming spec (`alarm-clock-elapsed` rings for seconds).
-/// With sound off, `suppress-sound` asks the desktop not to add its own.
-#[cfg(not(any(windows, target_os = "macos")))]
+/// Desktops only play a sound the app names (`chime.rs` covers those that don't play
+/// it). With sound off, `suppress-sound` asks the desktop not to add its own.
+#[cfg(target_os = "linux")]
 fn apply_sound(notification: &mut notify_rust::Notification, silent: bool) {
     if silent {
         notification.hint(notify_rust::Hint::SuppressSound(true));
     } else {
-        notification.sound_name("message-new-instant");
+        notification.sound_name(&crate::chime::SOUND.to_string_lossy());
     }
 }
 
@@ -231,6 +230,10 @@ fn show_notify_rust(
     match notification.show() {
         Ok(_handle) => {
             dev_log("show() returned ok");
+            #[cfg(target_os = "linux")]
+            if !silent {
+                crate::chime::play_if_desktop_wont(app);
+            }
             Ok(())
         }
         Err(err) => Err(format!("show(): {err}")),

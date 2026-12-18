@@ -4379,6 +4379,7 @@ dependencies = [
  "futures-util",
  "glib",
  "gtk",
+ "libloading",
  "mac-usernotifications",
  "notify-rust",
  "objc2",
