@@ -60,7 +60,7 @@ Keyboard and dialogs are first-class. Screen readers on the timer UI should work
 
 ## Privacy
 
-Presets, settings, and history stay in local SQLite. No accounts, no cloud, no sync. Optional update checks ask GitHub for the latest release and, if you update, download the installer from there.
+Presets, settings, and history stay in local SQLite. No accounts, no cloud, no sync, no telemetry. Optional update checks ask GitHub for the latest release and, if you update, download the installer from there.
 
 ## Docs
 

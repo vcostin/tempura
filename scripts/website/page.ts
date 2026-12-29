@@ -134,7 +134,7 @@ const RUNTIME_KEYS = [
   "archAppleSilicon", "archIntel", "archArm64", "archX64",
 ] as const;
 
-const FAQ = ["Free", "Account", "Pomodoro", "Which", "Warn", "Update", "Mobile", "Feedback"] as const;
+const FAQ = ["Free", "Distract", "Tracking", "Account", "Pomodoro", "Which", "Warn", "Update", "Mobile", "Feedback"] as const;
 
 export async function renderPage({ catalog, en, locales, version, suggestions }: PageInput): Promise<RenderedPage> {
   const { meta } = catalog;
@@ -365,6 +365,7 @@ export async function renderPage({ catalog, en, locales, version, suggestions }:
           <ul class="facts">
             <li>${t("factFree")}</li>
             <li>${t("factNoAccount")}</li>
+            <li>${t("factNoTelemetry")}</li>
             <li>${t("factOffline")}</li>
             <li>${t("factLanguages")}</li>
           </ul>
@@ -423,6 +424,12 @@ export async function renderPage({ catalog, en, locales, version, suggestions }:
         </figure>
       </section>
 
+      <section class="privacy" aria-labelledby="privacy-heading">
+        <h2 id="privacy-heading">${t("pointLocalTitle")}</h2>
+        <p>${t("pointLocalBody")}</p>
+        <p>${t("privacyUpdates")}</p>
+      </section>
+
       <section class="features" id="features" aria-labelledby="features-heading">
         <h2 class="section-title" id="features-heading">${t("featuresHeading")}</h2>
         <div class="points">
@@ -433,12 +440,6 @@ export async function renderPage({ catalog, en, locales, version, suggestions }:
           ${card(t("featThemesTitle"), t("featThemesBody"))}
           ${card(t("featLangTitle"), t("featLangBody"))}
         </div>
-      </section>
-
-      <section class="privacy" aria-labelledby="privacy-heading">
-        <h2 id="privacy-heading">${t("pointLocalTitle")}</h2>
-        <p>${t("pointLocalBody")}</p>
-        <p>${t("privacyUpdates")}</p>
       </section>
 
       <section class="install" aria-labelledby="install-heading">
